@@ -21,7 +21,7 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
   {
     id: 'ai-agentic',
     title: 'AI & Agentic Systems',
-    subtitle: 'Engineering enterprise autonomous agents, continuous evaluation pipelines, and hallucination guardrails.',
+    subtitle: 'Deploying production-ready autonomous agents with continuous eval pipelines, ground-truth benchmarks, and enterprise guardrails.',
     icon: 'neurology',
     accent: 'primary',
     badge: 'Core Focus',
@@ -57,11 +57,10 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
       }
     ]
   },
-
   {
     id: 'staff-leadership',
     title: 'Staff Leadership & Advocacy',
-    subtitle: 'Driving cross-silo consensus, turning ambiguous opportunities into roadmaps, and mentoring through working software.',
+    subtitle: 'Eliminating developer friction, aligning cross-department roadmaps, and scaling engineering leverage through working software.',
     icon: 'handshake',
     accent: 'secondary',
     badge: 'Staff Impact',
@@ -71,36 +70,36 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         name: 'Cross-Functional Technical Strategy',
         tag: 'Technical Strategy',
         technologies: ['Architectural Roadmaps', 'PM / UX / Eng Alignment', 'Trade-off Analysis'],
-        impact: 'Guided cross-functional technical strategy across Product Managers, UX researchers, and engineering leads, turning ambiguous opportunities and emerging tech into clear, executable architectural roadmaps.',
+        impact: 'Guided cross-functional technical strategy across Product Managers, UX researchers, and engineering leads, turning ambiguous AI opportunities into clear architectural roadmaps and contract-first boundaries that de-risked multi-team execution.',
         highlight: true
       },
       {
         id: 'stakeholder-alignment',
         name: 'Stakeholder Alignment',
         tag: 'Vision & Alignment',
-        technologies: ['Data Storytelling', 'Visual Demos', 'Executive Alignment'],
-        impact: 'Aligned diverse stakeholders across product, design, and engineering on unified product visions through data-backed insights, interactive visual demos, and compelling technical storytelling.'
+        technologies: ['Cross-Squad Consensus', 'Live Tech Demos', 'Architecture Advocacy'],
+        impact: 'Advocated for modern event-driven cloud standards across engineering squads by demonstrating real-time WebSocket capabilities, aligning cross-department stakeholders to eliminate architectural debate and slash global polling overhead by 82% (from 52M to 9M weekly calls).'
       },
       {
         id: 'platform-mindset',
         name: 'Platform Mindset',
         tag: 'Developer Enablement',
-        technologies: ['Reusable Architecture', 'Shared Libraries', 'Golden Paths'],
-        impact: 'Championed a "develop once, reuse everywhere" platform philosophy, building shared libraries and architectural primitives designed to make it easy to do the right thing across product squads.'
+        technologies: ['Shared NPM Libraries', 'MFE Architecture', 'Golden Paths'],
+        impact: 'Architected a modular Micro-Frontend framework and shared NPM component library from scratch, eliminating duplicate scaffolding across squads and accelerating multi-team feature development.'
       },
       {
         id: 'eng-community',
         name: 'Building the Engineering Community',
         tag: 'Community & Culture',
-        technologies: ['Guilds & Chapters', 'RFCs', 'Tech Talks & Demos', 'Knowledge Sharing'],
-        impact: 'Fostered engineering excellence through active leadership in guilds and chapters, driving RFC reviews, hosting live technical demos and talks, and actively sharing knowledge across teams.'
+        technologies: ['Guild Leadership', 'Interactive Demos', 'Technical Documentation'],
+        impact: 'Scaled developer enablement across the organization by building interactive live and offline demos alongside comprehensive documentation, empowering org-wide engineers to experiment with and generate production UI code using GenAI.'
       }
     ]
   },
   {
     id: 'hci-frontend',
     title: 'HCI, User Needs & Frontend',
-    subtitle: 'Connecting human cognitive needs and modern frontend systems to build intuitive, high-performance software.',
+    subtitle: 'Bridging cognitive user needs with performant frontend architecture, grounded in real-user telemetry and ergonomics.',
     icon: 'devices',
     accent: 'secondary',
     badge: 'User empathy',
@@ -132,7 +131,7 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
   {
     id: 'scalable-architecture',
     title: 'Scalable Architecture',
-    subtitle: 'Architecting resilient, event-driven distributed systems and eliminating infrastructure polling overhead.',
+    subtitle: 'Designing resilient, event-driven distributed backends that scale sustainably under load.',
     icon: 'lan',
     accent: 'primary',
     badge: 'Scale & Reliability',

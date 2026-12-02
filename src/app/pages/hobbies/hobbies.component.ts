@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 interface Hobby {
   name: string;
@@ -9,12 +10,14 @@ interface Hobby {
   aspectRatio: string;
   icon: string;
   svgColor: string;
+  link?: string;
+  photoPreview?: string;
 }
 
 @Component({
   selector: 'app-hobbies',
   standalone: true,
-  imports: [NgClass],
+  imports: [NgClass, RouterLink],
   templateUrl: './hobbies.component.html',
   styleUrl: './hobbies.component.css'
 })
@@ -46,6 +49,8 @@ export class HobbiesComponent {
       aspectRatio: '1/1',
       icon: 'architecture',
       svgColor: 'var(--sys-tertiary)',
+      link: '/hobbies/origami',
+      photoPreview: 'assets/crafts/origami/Dragon2.jpg'
     },
     {
       name: 'Crochet',

@@ -1,0 +1,122 @@
+<main class="origami-main">
+  <!-- Header with Breadcrumb and Context -->
+  <header class="origami-header animate-slide-up">
+    <div class="header-nav">
+      <a routerLink="/hobbies" class="btn btn-secondary neumorphic-outset btn-back">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span>Creative Corner</span>
+      </a>
+    </div>
+
+    <div class="header-titles">
+      <div class="header-badge font-label-sm">Tactile Explorations • Paper Architecture</div>
+      <h1 class="font-display">Origami Gallery</h1>
+      <p class="font-body-lg text-muted">
+        Mathematical precision applied to single, uncut squares of paper. A visual journal of complex crease patterns,
+        sculptural volume, and geometric equilibrium.
+      </p>
+    </div>
+
+    <!-- Category Pill Filter -->
+    <div class="filter-pills" aria-label="Filter origami models">
+      @for (cat of categories; track cat) {
+        <button 
+          class="pill-btn neumorphic-outset" 
+          [class.active]="activeFilter === cat"
+          (click)="activeFilter = cat"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <!-- Pinterest-style Masonry Columns Grid -->
+  <section class="masonry-container animate-fade-in" aria-label="Origami showcase pins">
+    @for (model of filteredModels; track model.id; let idx = $index) {
+      <article 
+        class="pin-card neumorphic-outset" 
+        (click)="openLightbox(model)"
+        tabindex="0"
+        (keydown.enter)="openLightbox(model)"
+        [style.animation-delay.ms]="idx * 60"
+      >
+        <!-- Pin Image Wrap -->
+        <div class="pin-media-wrap">
+          <img 
+            [src]="model.image" 
+            [alt]="model.title + ' origami model'" 
+            class="pin-image"
+            loading="lazy"
+          />
+          <div class="pin-hover-overlay">
+            <span class="zoom-btn neumorphic-outset">
+              <span class="material-symbols-outlined">zoom_in</span>
+            </span>
+          </div>
+          <span class="complexity-badge font-label-sm" [attr.data-level]="model.complexity">
+            {{ model.complexity }}
+          </span>
+        </div>
+
+        <!-- Pin Content Details -->
+        <div class="pin-content">
+          <h2 class="font-headline-md pin-title">{{ model.title }}</h2>
+          <p class="font-body-sm pin-subtitle text-muted">{{ model.subtitle }}</p>
+          <p class="font-body-sm pin-notes">{{ model.notes }}</p>
+          
+          <div class="pin-footer-meta">
+            <span class="paper-type font-label-sm">
+              <span class="material-symbols-outlined paper-icon">layers</span>
+              {{ model.paperType }}
+            </span>
+          </div>
+
+          <div class="pin-tags">
+            @for (tag of model.tags; track tag) {
+              <span class="chip font-label-sm">{{ tag }}</span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </section>
+
+  <!-- Lightbox Zoom Modal -->
+  @if (selectedModel) {
+    <div class="lightbox-backdrop" (click)="closeLightbox()">
+      <div class="lightbox-modal neumorphic-outset" (click)="$event.stopPropagation()">
+        <button class="btn-close-lightbox" (click)="closeLightbox()" aria-label="Close zoom modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <div class="lightbox-layout">
+          <div class="lightbox-image-wrap">
+            <img [src]="selectedModel.image" [alt]="selectedModel.title" class="lightbox-full-image" />
+          </div>
+          <div class="lightbox-info">
+            <div class="header-badge font-label-sm">{{ selectedModel.complexity }} Origami</div>
+            <h2 class="font-display lightbox-title">{{ selectedModel.title }}</h2>
+            <p class="font-body-md text-muted">{{ selectedModel.subtitle }}</p>
+
+            <div class="detail-group">
+              <span class="font-label-sm detail-label">Medium & Paper</span>
+              <p class="font-body-md">{{ selectedModel.paperType }}</p>
+            </div>
+
+            <div class="detail-group">
+              <span class="font-label-sm detail-label">Architectural Notes</span>
+              <p class="font-body-md">{{ selectedModel.notes }}</p>
+            </div>
+
+            <div class="lightbox-tags">
+              @for (tag of selectedModel.tags; track tag) {
+                <span class="chip font-label-sm">{{ tag }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</main>

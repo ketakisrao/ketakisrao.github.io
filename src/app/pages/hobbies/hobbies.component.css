@@ -123,6 +123,48 @@
   transform: scale(1);
 }
 
+.hobby-photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hobby-card:hover .hobby-photo-preview {
+  transform: scale(1.05);
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.gallery-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--sys-primary);
+  color: var(--sys-on-primary, #ffffff);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(189, 79, 108, 0.3);
+}
+
+.gallery-badge .icon-inline {
+  font-size: 0.85rem;
+}
+
 .card-footer {
   padding: var(--space-lg);
   display: flex;
