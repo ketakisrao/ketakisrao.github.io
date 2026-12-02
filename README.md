@@ -1,59 +1,19 @@
-# Portfolio
+### Hi, I'm Ketaki Rao 👋
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.4.
+I'm a **Staff Software Engineer** based in San Jose, CA, with backgrounds in **Human-Computer Interaction (HCI)** and **Data Science**. I specialize in frontend architecture, UX engineering, and AI-powered product experiences—connecting UI systems, data, and human workflows to drive clear, durable outcomes rather than shipping code in isolation.
 
-## Development server
+#### What I Build & Focus On
+- **Frontend & UX Engineering:** Architecting high-volume interfaces and modular applications with TypeScript, React, Angular, GraphQL, Apollo Federation, and Webpack Module Federation.
+- **Design Systems & AI-Assisted UI:** Linking design and engineering through component systems and Model Context Protocol (MCP) workflows that generate design-system-compliant code.
+- **AI Product Engineering:** Building human-in-the-loop AI workflows, data grounding, and evaluation pipelines focused on reliability and user trust.
+- **Backend & Distributed Systems:** Supporting user workflows with event-driven services, real-time WebSocket workflows, and high-volume pipelines (tens of millions of events) across Node.js, Python, Java, PostgreSQL, AWS, and GCP.
 
-To start a local development server, run:
+#### Selected Work
+- **Design System MCP Integration:** Linked Figma UI components directly to internal design system components for Figma MCP code generation, scaling adoption from ~50 to **400+ engineers**.
+- **AP/AR Action Workspace:** Architecting a tabular operational workspace aggregating ~30 million events to surface clear human action items.
+- **Enterprise W-9 Collection AI Agent:** Contributed to user adoption, grounding, evaluation pipelines, initial extractions, and golden dataset curation for automated W-9 collection and verification, achieving **98% extraction accuracy** across 30,000+ monthly vendors.
+- **The Executive Bottleneck Brief & Faultline:** Built operational intelligence and frontend error-attribution triage prototypes using Angular, Python FastAPI, and LLM workflows.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+#### Portfolio & Links
+- 🌐 **Portfolio:** [https://ketakisrao.github.io/](https://ketakisrao.github.io/)
+- 💼 **LinkedIn:** [Add your LinkedIn URL]
