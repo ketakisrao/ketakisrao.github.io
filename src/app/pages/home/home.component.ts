@@ -1,5 +1,5 @@
-import { Component, HostListener, signal, computed, ElementRef, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, HostListener, signal, computed, ElementRef, ViewChild, AfterViewInit, OnDestroy, inject, PLATFORM_ID, viewChild } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SKILL_PILLARS_DATA, SkillPillar, SkillDetail } from './skills-quadrants.data';
 
@@ -20,7 +20,9 @@ interface AmbientParticle {
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-export class HomeComponent implements AfterViewInit, OnDestroy {
+export class HomeComponent implements OnDestroy {
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('ambientCanvas');
   @ViewChild('ambientCanvas', { static: false }) ambientCanvasRef?: ElementRef<HTMLCanvasElement>;
 
   // Mouse position signals for subtle parallax effect
@@ -66,7 +68,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.mouseY.set(normY);
   }
 
-  ngAfterViewInit(): void {
+  afterNextRender(): void {
     this.initAmbientCanvas();
   }
 
@@ -80,6 +82,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   // --- Creative Ambient Backdrop Canvas ---
   private initAmbientCanvas(): void {
+    if (!this.isBrowser) {
+      return;
+    }
     if (!this.ambientCanvasRef) return;
     const canvas = this.ambientCanvasRef.nativeElement;
     const ctx = canvas.getContext('2d');

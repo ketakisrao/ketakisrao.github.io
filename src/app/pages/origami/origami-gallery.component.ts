@@ -2,6 +2,11 @@ import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ORIGAMI_MODELS_DATA, OrigamiModel } from './origami.data';
+import {
+  inject,
+  PLATFORM_ID,
+} from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-origami-gallery',
@@ -14,6 +19,8 @@ export class OrigamiGalleryComponent {
   readonly models = ORIGAMI_MODELS_DATA;
   selectedModel: OrigamiModel | null = null;
   activeFilter: string = 'All';
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly document = inject(DOCUMENT);
 
   get categories(): string[] {
     const allTags = new Set<string>();
@@ -29,11 +36,17 @@ export class OrigamiGalleryComponent {
   }
 
   openLightbox(model: OrigamiModel): void {
+    if (!this.isBrowser) {
+      return;
+    }
     this.selectedModel = model;
     document.body.style.overflow = 'hidden';
   }
 
   closeLightbox(): void {
+    if (!this.isBrowser) {
+      return;
+    }
     this.selectedModel = null;
     document.body.style.overflow = '';
   }

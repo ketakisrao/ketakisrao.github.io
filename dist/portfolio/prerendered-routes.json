@@ -1,3 +1,11 @@
 {
-  "routes": {}
+  "routes": {
+    "/": {},
+    "/hobbies/origami": {},
+    "/journal": {},
+    "/journal/ai-accelerating-path-to-staff-engineer": {},
+    "/journal/evals-not-an-afterthought": {},
+    "/journal/making-ai-agents-production-ready": {},
+    "/journal/securing-the-prompt-beginner-guide": {}
+  }
 }
