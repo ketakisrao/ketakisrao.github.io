@@ -620,3 +620,8 @@ figcaption {
   font-size: 0.95rem;
 }
 
+
+.post-link {
+  color: inherit;
+  text-decoration: none;
+}

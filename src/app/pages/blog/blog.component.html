@@ -45,7 +45,7 @@
               <span class="dot">•</span>
               <span>{{ post.readTime }}</span>
             </div>
-            <h2 class="font-headline-md post-title">{{ post.title }}</h2>
+            <h2 class="font-headline-md post-title"><a class="post-link" [routerLink]="['/journal', post.slug]">{{ post.title }}</a></h2>
             <p class="font-body-md text-muted post-excerpt">
               {{ post.excerpt }}
             </p>

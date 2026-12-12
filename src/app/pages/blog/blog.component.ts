@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Meta, Title } from '@angular/platform-browser';
 import { GroundingBlogComponent } from './grounding-blog.component';
 import { EvalsBlogComponent } from './evals-blog.component';
 import { SecurityBlogComponent } from './security-blog.component';
@@ -15,7 +16,8 @@ import { JOURNAL_POSTS_DATA, BlogPostMeta } from './blog-posts.data';
     EvalsBlogComponent,
     SecurityBlogComponent,
     StaffMindsetBlogComponent,
-    FormsModule
+    FormsModule,
+    RouterLink
   ],
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.css'
@@ -23,6 +25,8 @@ import { JOURNAL_POSTS_DATA, BlogPostMeta } from './blog-posts.data';
 export class BlogComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private title = inject(Title);
+  private meta = inject(Meta);
   selectedPost: BlogPostMeta | null = null;
   searchText: string = '';
   sortOrder: 'desc' | 'asc' = 'desc';
@@ -50,12 +54,15 @@ export class BlogComponent implements OnInit {
         const post = this.posts.find(p => p.slug === slug);
         if (post) {
           this.selectedPost = post;
+          this.title.setTitle(`${post.title} | Ketaki Rao`);
+          this.meta.updateTag({ name: 'description', content: post.summary });
         } else {
           this.selectedPost = null;
           this.router.navigate(['/journal']);
         }
       } else {
         this.selectedPost = null;
+        this.meta.updateTag({ name: 'description', content: 'Essays by Ketaki Rao on AI agents, evals, LLM security and staff engineering.' });
       }
     });
   }

@@ -6,10 +6,10 @@ import { HobbiesComponent } from './pages/hobbies/hobbies.component';
 import { OrigamiGalleryComponent } from './pages/origami/origami-gallery.component';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent, title: 'Ketaki Rao | Engineering & Artistry' },
+  { path: '', component: HomeComponent, title: 'Ketaki Rao | Staff Software Engineer' },
   { path: 'lab', component: LabComponent, title: 'The Laboratory | Ketaki Rao' },
   { path: 'journal', component: BlogComponent, title: 'The Journal | Ketaki Rao' },
-  { path: 'journal/:slug', component: BlogComponent, title: 'The Journal | Ketaki Rao' },
+  { path: 'journal/:slug', component: BlogComponent },
   { path: 'hobbies', component: HobbiesComponent, title: 'Tactile Explorations | Ketaki Rao' },
   { path: 'hobbies/origami', component: OrigamiGalleryComponent, title: 'Origami Gallery | Ketaki Rao' },
   { path: 'origami', component: OrigamiGalleryComponent, title: 'Origami Gallery | Ketaki Rao' },
