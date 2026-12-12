@@ -1,0 +1,29 @@
+# Ketaki Rao
+
+> Staff Software Engineer working across AI agents, distributed systems, data and UX. Dual Master's degrees from Carnegie Mellon in Human-Computer Interaction and Data Science. Current focus: production-ready AI evaluations that make generative AI dependable for real users.
+
+## What I do
+- Design and ship production AI agents with grounding, guardrails and continuous evaluation pipelines.
+- Turn vague product needs into clear technical direction, and align PM, UX and engineering around shared, data-backed goals.
+- Build reusable platforms so many teams can do the right thing easily.
+- Measure impact after launch: adoption, latency and user outcomes, not just shipped features.
+
+## Selected impact
+- Launched centralized grounding for an organization's first autonomous AI agents, adopted by 4 product teams.
+- Scaled an enterprise W9 AI agent to 98% accuracy, processing data for 30K+ vendors a month.
+- Cut global polling overhead by 82% (52M to 9M weekly calls) by moving to event-driven, real-time WebSockets.
+- At Bill (2022-2024): a GraphQL request interceptor that removed 99.4% of API permission errors, and web performance work that cut page load times by 48%.
+
+## Skills
+AI and agentic systems (multi-agent workflows, RAG, vector search, MCP, LLM evals, agent security), scalable architecture (PostgreSQL, DynamoDB, OpenSearch, WebSockets, Datadog), TypeScript, Python, Node.js, GraphQL, React, SQL, GCP and AWS.
+
+## Writing
+- [Becoming a Staff Engineer in the Age of AI: 5 Unlearnings](https://ketakisrao.github.io/journal/ai-accelerating-path-to-staff-engineer)
+- [How to make AI agents production-ready: a grounding playbook](https://ketakisrao.github.io/journal/making-ai-agents-production-ready)
+- [Evals are not an afterthought](https://ketakisrao.github.io/journal/evals-not-an-afterthought)
+- [Securing the prompt: a beginner's guide to LLM and agent security](https://ketakisrao.github.io/journal/securing-the-prompt-beginner-guide)
+
+## Links
+- Website: https://ketakisrao.github.io/
+- LinkedIn: https://www.linkedin.com/in/ketakisrao/
+- GitHub: https://github.com/ketakisrao
