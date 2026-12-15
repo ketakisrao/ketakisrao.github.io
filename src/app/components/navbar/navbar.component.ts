@@ -18,7 +18,6 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
         <!-- Desktop Navigation -->
         <nav class="navbar-links-desktop" aria-label="Desktop Navigation">
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Home</a>
-          <a routerLink="/hobbies" routerLinkActive="active" class="nav-link">Creative Corner</a>
           <a routerLink="/journal" routerLinkActive="active" class="nav-link">Journal</a>
         </nav>
 
@@ -48,7 +47,6 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
       >
         <nav class="navbar-links-mobile" aria-label="Mobile Navigation">
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link-mobile" (click)="closeMenu()">Home</a>
-          <a routerLink="/hobbies" routerLinkActive="active" class="nav-link-mobile" (click)="closeMenu()">Creative Corner</a>
           <a routerLink="/journal" routerLinkActive="active" class="nav-link-mobile" (click)="closeMenu()">Journal</a>
           <div class="theme-toggle-container-mobile">
             <span class="theme-label font-label-sm">Theme</span>

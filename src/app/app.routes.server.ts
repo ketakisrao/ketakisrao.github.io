@@ -21,7 +21,7 @@ export const serverRoutes: ServerRoute[] = [
     },
     {
         path: 'hobbies',
-        renderMode: RenderMode.Client,
+        renderMode: RenderMode.Prerender,
     },
     {
         path: 'origami',
@@ -29,7 +29,7 @@ export const serverRoutes: ServerRoute[] = [
     },
     {
         path: 'hobbies/origami',
-        renderMode: RenderMode.Client,
+        renderMode: RenderMode.Prerender,
     },
     {
         path: '**',
