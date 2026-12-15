@@ -9,7 +9,7 @@
 - Measure impact after launch: adoption, latency and user outcomes, not just shipped features.
 
 ## Selected impact
-- Took an AI agent for W9 collection from 17% to 35% adoption in one quarter, and raised its accuracy from 92% to 98% through grounding and continuous evals, accurate enough to verify vendor TINs with the IRS automatically. It covers 30K+ vendors a month.
+- Took an AI agent that collects vendor documents from 17% to 35% adoption in one quarter, and raised its accuracy from 92% to 98% through grounding and continuous evals, accurate enough to verify vendor details automatically. It covers 30K+ vendors a month.
 - Grew network vendor adoption by 14% by replacing several separate add-vendor flows with one shared micro-frontend, loaded at runtime from a remote with a standard data contract, so every flow gets the same features and network matching, and delivery velocity doubled. Added document-based vector search in a Java microservice that raised in-network search return rates from 42% to 60%.
 - Cut global polling overhead by 82% (52M to 9M weekly calls) by bringing teams from polling to push over WebSockets on AWS AppSync. Events only notify the client (for example, a document upload finished), and the client fetches data through permission-checked APIs, so the real-time layer stays permission-agnostic. Push became the standard for new features.
 - Linked Figma components to the design system through Figma Connect and MCP; usage grew from about 50 to 400+ engineers.
@@ -20,11 +20,12 @@
 AI and agentic systems (multi-agent workflows, RAG, vector search, MCP, LLM evals, agent security), scalable architecture (PostgreSQL, DynamoDB, OpenSearch, WebSockets, Datadog), TypeScript, Python, Node.js, GraphQL, React, SQL, GCP and AWS.
 
 ## Case studies
-- [W9 collection agent: adoption and accuracy](https://ketakisrao.github.io/work/w9-agent)
+- [Document collection agent: adoption and accuracy](https://ketakisrao.github.io/work/document-agent)
 - [Unified add-vendor workflow](https://ketakisrao.github.io/work/unified-add-vendor)
 - [Polling to WebSockets migration](https://ketakisrao.github.io/work/polling-to-websockets)
 
 ## Writing
+- [How we raised a document extraction agent from 92% to 98% accuracy](https://ketakisrao.github.io/journal/document-agent-evals-and-accuracy)
 - [Making your day-to-day work visible to AI](https://ketakisrao.github.io/journal/let-your-work-speak)
 - [Moving to staff engineering: five things to unlearn](https://ketakisrao.github.io/journal/ai-accelerating-path-to-staff-engineer)
 - [Grounding AI agents for production](https://ketakisrao.github.io/journal/making-ai-agents-production-ready)

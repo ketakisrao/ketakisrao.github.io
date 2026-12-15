@@ -1,0 +1,222 @@
+<!-- Blog Post Detail View -->
+<div class="blog-detail-container animate-slide-up">
+  <button class="btn btn-secondary neumorphic-outset btn-back" (click)="back.emit()">
+    <span class="material-symbols-outlined">arrow_back</span>
+    <span>Back to Journal</span>
+  </button>
+
+  <article class="blog-post-content">
+    <header class="post-detail-header">
+      <div class="post-detail-meta font-label-sm">
+        <span class="category-badge">{{ post.category }}</span>
+        <span class="divider">/</span>
+        <span>{{ post.date }}</span>
+        <span class="divider">•</span>
+        <span>{{ post.readTime }}</span>
+      </div>
+      <h1 class="font-display post-detail-title">
+        {{ post.title }}
+      </h1>
+
+      <div class="author-badge neumorphic-inset">
+        <div class="avatar">
+          <span class="material-symbols-outlined">psychology</span>
+        </div>
+        <div class="author-info">
+          <span class="author-name">Ketaki Rao</span>
+          <span class="author-role">Staff Software Engineer • HCI & Data Science</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="post-body font-body-md">
+      <h2>What the agent does</h2>
+
+      <p class="lead-text">
+        Before a business pays a vendor, it needs some required documents from them. Our agent collects them
+        automatically. It emails the vendors a business has paid, asks for the document, reads what comes back and
+        checks the details.
+      </p>
+
+      <p>
+        My job was to make sure the AI part of the agent works: that it reads every document correctly, every time. That
+        meant five things:
+      </p>
+
+      <ul>
+        <li>Building the test set, our golden dataset.</li>
+        <li>Prompt engineering, and analyzing every miss.</li>
+        <li>Writing scorers and evals to compare models, pick the best one and keep costs down, together with our AI/ML
+          team.</li>
+        <li>Designing the grounding flow, so the agent cannot invent data.</li>
+        <li>Setting up the right guardrails.</li>
+      </ul>
+
+      <p>
+        I also owned how the system fits together around the model: what triggers each step, how information moves
+        between steps, and how we can see what is happening in production.
+      </p>
+
+      <p>
+        When we launched, extraction accuracy was 92%. That sounds good, but it still left people checking results by
+        hand. Here is how we got to 98%, and why that number matters.
+      </p>
+
+      <hr class="post-divider" />
+
+      <h2>Step 1: Build a golden dataset you are allowed to use</h2>
+
+      <p>
+        Every eval starts with a golden dataset: inputs paired with the answers you expect. For us, that was hard. Real
+        documents hold sensitive personal data, so we could not freely copy them into a test set.
+      </p>
+
+      <p>
+        So I generated a synthetic dataset with AI: documents that look like the ones vendors really send, from clean digital
+        forms to older versions of the form and scanned pages. Each one came with its correct answers, so every run of
+        the agent could be scored automatically.
+      </p>
+
+      <p>
+        This was the most creative part of the project for me. The dataset decides what "correct" means, so it has to
+        cover the messy cases, not only the easy ones.
+      </p>
+
+      <hr class="post-divider" />
+
+      <h2>Step 2: Write scorers before you touch the prompt</h2>
+
+      <p>
+        Early on, I learned that small prompt changes could suddenly drop accuracy on cases that used to pass. Without
+        a way to measure, every change was a guess. So we wrote scorers that run against the golden dataset and show
+        exactly where the agent fails.
+      </p>
+
+      <p><strong>We used two kinds, both offline against the golden dataset and online in production:</strong></p>
+
+      <ul>
+        <li><strong>Deterministic scorers:</strong> a weighted check that the most important fields, the name, the ID
+          number and the address, actually appear in the OCR text. Fields that matter more count for more.</li>
+        <li><strong>Non-deterministic scorers:</strong> LLM-as-a-judge scorers that grade the extraction, and guardrail
+          scorers that check the output for hate, profanity and similar content.</li>
+      </ul>
+
+      <p>
+        With the scorers in place, we could compare models side by side on the same data, with the AI/ML team. That let
+        us pick a model on evidence: the most accurate one we could afford, not just the newest or the biggest.
+      </p>
+
+      <hr class="post-divider" />
+
+      <h2>Step 3: Make the output predictable</h2>
+
+      <p>
+        LLMs are not deterministic. The same document could come back with fields in a different shape each time. Most of my
+        prompt work went into making the output predictable:
+      </p>
+
+      <ul>
+        <li><strong>A clear instruction framework:</strong> the prompt is written in structured markdown, with sections
+          for the task, the rules and the output format.</li>
+        <li><strong>Decision frameworks:</strong> for tricky calls, the prompt walks through explicit steps instead of
+          leaving the model to decide on its own.</li>
+        <li><strong>Memory:</strong> the agent carries context between steps, so it does not have to work everything
+          out again.</li>
+        <li><strong>Output parsers:</strong> the response must fit a fixed schema, or it is rejected.</li>
+        <li><strong>Miss analysis:</strong> every failure in the evals was a lesson. I grouped misses by cause and
+          changed the prompt for the cause, not the single example.</li>
+      </ul>
+
+      <hr class="post-divider" />
+
+      <h2>Step 4: Ground every value</h2>
+
+      <p>
+        A model can produce an ID number that looks right but is not on the document. For this kind of data, that is the worst possible
+        mistake. So every extracted value goes through a grounding check:
+      </p>
+
+      <ul>
+        <li>We run OCR on the document alongside the LLM.</li>
+        <li>For each value the LLM extracts, we check that it actually appears in the OCR text.</li>
+        <li>If the LLM and the OCR disagree, a second LLM looks at the case and decides.</li>
+      </ul>
+
+      <p>
+        A value the agent cannot ground does not get through. This is what protects users from hallucinations, and it
+        is what made the jump in accuracy something we could trust.
+      </p>
+
+      <hr class="post-divider" />
+
+      <h2>Step 5: Treat every document as untrusted</h2>
+
+      <p>
+        The agent reads documents sent by people outside the company, so the input itself can be an attack. We
+        protected the agent in three ways:
+      </p>
+
+      <ul>
+        <li><strong>Clear boundaries:</strong> the prompt marks exactly where the instructions end and the vendor's
+          content starts, so text in a document cannot pass as an instruction.</li>
+        <li><strong>Guardrails:</strong> we screen for prompt injection, code injection, hate, profanity and
+          violence.</li>
+        <li><strong>Care with sensitive data:</strong> these documents carry personal identifiers, so we handle them as sensitive at
+          every step.</li>
+      </ul>
+
+      <hr class="post-divider" />
+
+      <h2>Step 6: Watch it in production</h2>
+
+      <p>
+        Evals tell you how the agent does on known cases. Production tells you how it does on everything else. The
+        question I kept asking was: how do we know when the AI is doing something wrong? We watch four things:
+      </p>
+
+      <ul>
+        <li><strong>Tokens:</strong> input and output tokens per run, on a dashboard.</li>
+        <li><strong>Latency:</strong> for each step of the workflow separately.</li>
+        <li><strong>Errors:</strong> how many errors each step logs.</li>
+        <li><strong>Escalations:</strong> how often the agent hands a case to a person.</li>
+      </ul>
+
+      <p>
+        Watching latency step by step showed us where the time went. Extraction was the slowest step, because it
+        fetches the file, sends it to the model, runs OCR and sometimes runs the second model. Large scanned files made
+        it worse, because they inflated the number of tokens.
+      </p>
+
+      <p>
+        We fixed this with preprocessing. We switched to a more efficient OCR output, which cut each page's input to
+        about a third of its size, and we now process only the first page, where the fields we need are. Next, we plan to
+        compress files and detect which pages matter, for longer documents.
+      </p>
+
+      <hr class="post-divider" />
+
+      <h2>Why 98% matters</h2>
+
+      <p>
+        With the golden dataset, scorers, grounding and guardrails in place, accuracy went from 92% to 98%, and the
+        evals keep it there as we change the agent.
+      </p>
+
+      <p>
+        At 92%, a person had to check the results. At 98%, the extracted data is reliable enough to verify a vendor
+        automatically. That is the real outcome: not a better number on a dashboard, but a step
+        that no longer needs a person.
+      </p>
+
+      <p>
+        If you are building an extraction agent, my advice is simple. Build the dataset and the scorers first. Every
+        other improvement depends on being able to measure it.
+      </p>
+
+      <p>
+        For the product side of this project, including how we raised adoption, read the
+        <a routerLink="/work/document-agent">document collection agent case study</a>.
+      </p>
+    </section>
+  </article>
+</div>

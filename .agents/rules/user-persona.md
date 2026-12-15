@@ -98,7 +98,7 @@ This document is the single source of truth for Ketaki's background, personality
 - **Staff / AI Agentic Work**:
   - Designed and launched centralized grounding for the organization's first autonomous AI agents, championing adoption across 4 product teams and incorporating direct developer feedback into the core architecture and APIs to accelerate time-to-market.
   - Integrated design systems via Figma Connect and MCP, building interactive live and offline demos along with documentation that empowered engineers org-wide to experiment with and generate production UI code using GenAI.
-  - Orchestrated and scaled an enterprise-grade W9 AI agent, cleaning and structuring real-world vendor datasets to ground LLM extraction, achieving 98% accuracy and automating high-fidelity data processing for 30K+ monthly vendors.
+  - Orchestrated and scaled an enterprise-grade document AI agent, cleaning and structuring real-world vendor datasets to ground LLM extraction, achieving 98% accuracy and automating high-fidelity data processing for 30K+ monthly vendors.
   - Built continuous LLM evaluation pipelines and benchmark datasets to test agent reliability, mitigate hallucinations, and ensure secure, consistent model behavior across enterprise workloads.
   - Advocated for modern event-driven cloud standards, slashing global polling overhead by 82% (from 52M to 9M weekly calls) and demonstrating real-time WebSocket capabilities across engineering squads.
   - Guided cross-functional technical strategy across Product Managers, UX researchers, and engineering leads, turning ambiguous AI opportunities into clear architectural roadmaps.

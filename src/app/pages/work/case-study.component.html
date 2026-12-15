@@ -63,6 +63,14 @@
           <li>{{ item }}</li>
           }
         </ul>
+
+        @if (study.relatedPost; as related) {
+        <h2>The technical details</h2>
+        <p>
+          For how the work was done, read
+          <a [routerLink]="['/journal', related.slug]">{{ related.title }}</a>.
+        </p>
+        }
       </section>
 
       <div class="post-tags">

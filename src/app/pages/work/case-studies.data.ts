@@ -23,25 +23,27 @@ export interface CaseStudy {
   outcome: string[];
   differently: string[];
   tags: string[];
+  /** Optional Journal post that goes deeper into the technical work. */
+  relatedPost?: { slug: string; title: string };
 }
 
 export const CASE_STUDIES_DATA: CaseStudy[] = [
   {
-    slug: 'w9-agent',
-    title: 'W9 collection agent: adoption and accuracy',
+    slug: 'document-agent',
+    title: 'Document collection agent: adoption and accuracy',
     category: 'Applied AI · Adoption',
     summary:
-      'Raising adoption of an AI agent that collects and checks vendor W9s from 17% to 35% in one quarter, and its extraction accuracy from 92% to 98%, high enough to verify vendors\' TINs with the IRS automatically.',
+      'Raising adoption of an AI agent that collects and checks vendor documents from 17% to 35% in one quarter, and its extraction accuracy from 92% to 98%, high enough to verify vendor details automatically.',
     headlineMetric: '17% → 35% adoption in one quarter',
     metrics: [
       { value: '17% → 35%', label: 'Adoption in one quarter' },
       { value: '92% → 98%', label: 'Extraction accuracy' },
-      { value: 'Automatic', label: 'IRS TIN verification, possible at 98% accuracy' },
+      { value: 'Automatic', label: 'Vendor verification, possible at 98% accuracy' },
       { value: '30K+', label: 'Vendors a month' }
     ],
     problem: [
-      'Before a business pays a vendor, it needs the vendor\'s W9, and collecting them by hand is slow. We launched an AI agent that requests W9s, reads them and checks the details. At launch, only 17% of customers used it.',
-      'Accuracy was 92%, a big step up from our previous model, but not good enough. Scanned and older W9s still failed often enough to leave manual work, and at 92% we could not trust the data to verify a vendor\'s TIN with the IRS without a person checking.'
+      'Before a business pays a vendor, it needs some required documents from them, and collecting them by hand is slow. We launched an AI agent that requests these documents, reads them and checks the details. At launch, only 17% of customers used it.',
+      'Accuracy was 92%, a big step up from our previous model, but not good enough. Scanned and older documents still failed often enough to leave manual work, and at 92% we could not trust the data to verify a vendor without a person checking.'
     ],
     options: [
       {
@@ -49,35 +51,36 @@ export const CASE_STUDIES_DATA: CaseStudy[] = [
         verdict: 'The first proposal. It would reach everyone, but interrupt people who log in to approve or pay bills.'
       },
       {
-        name: 'A banner where users already manage vendor tax forms',
-        verdict: 'Chosen. This is where users already are when they think about vendor tax forms.'
+        name: 'A banner where users already manage vendor documents',
+        verdict: 'Chosen. This is where users already are when they think about vendor documents.'
       },
       {
         name: 'Stop at the launch accuracy',
-        verdict: 'Rejected. Users would keep checking results by hand, and automatic IRS verification would not be safe.'
+        verdict: 'Rejected. Users would keep checking results by hand, and automatic verification would not be safe.'
       }
     ],
     chose: [
-      'I disagreed with the pop-up. Instead of debating UI preferences, I pulled telemetry showing where users already managed W9s, and we agreed to meet them there.',
-      'I set a higher accuracy bar than launch, then worked with our analytics and data science teams to isolate failure modes across messy, legacy and scanned documents.',
-      'I grounded the extraction in cleaned, real vendor data, and built a golden dataset with continuous evals that every change runs against. That is how we reached 98% and keep it there in production.',
+      'I disagreed with the pop-up. Instead of debating UI preferences, I pulled telemetry showing where users already managed these documents, and we agreed to meet them there.',
+      'I owned the AI side of the agent and set a higher accuracy bar than launch. Real documents hold sensitive personal data, so I built a synthetic golden dataset with AI. With our AI/ML team, I wrote deterministic and LLM-as-a-judge scorers that run offline and in production, to find every miss and pick the best model at the right cost.',
+      'I designed the grounding flow: every extracted value must appear in the OCR text, and a second model decides when the two disagree. Together with guardrails against prompt injection and harmful content, that is how we reached 98% and keep it there.',
       'So the next agent team would not solve this again, I turned the design into a centralized grounding service and taught engineering chapters to use it.'
     ],
     notBuilt: [
       'A home page pop-up. It traded short-term reach for friction in users\' daily work.',
-      'One-off accuracy fixes inside the W9 agent. The grounding work became a shared service.'
+      'One-off accuracy fixes inside this one agent. The grounding work became a shared service.'
     ],
     outcome: [
       'Adoption went from 17% to 35% in one quarter, and kept climbing after that.',
-      'Accuracy reached 98%, enough to verify vendors\' TINs with the IRS automatically.',
-      'The agent now handles W9s for 30K+ vendors a month.',
+      'Accuracy reached 98%, enough to verify vendor details automatically, with no manual check.',
+      'The agent now handles documents for 30K+ vendors a month.',
       'The grounding service sped up time to market for 4 more agent teams.'
     ],
     differently: [
       'Start the adoption work on day one, not after launch.',
-      'Instrument the whole funnel earlier (saw the banner, opened the agent, finished a W9) so each drop-off has a number from the start.'
+      'Instrument the whole funnel earlier (saw the banner, opened the agent, sent a document) so each drop-off has a number from the start.'
     ],
-    tags: ['AI Agents', 'Grounding', 'Evals', 'Golden Datasets', 'Product Adoption']
+    tags: ['AI Agents', 'Grounding', 'Evals', 'Golden Datasets', 'Product Adoption'],
+    relatedPost: { slug: 'document-agent-evals-and-accuracy', title: 'How we raised a document extraction agent from 92% to 98% accuracy' }
   },
   {
     slug: 'unified-add-vendor',

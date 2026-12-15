@@ -38,14 +38,14 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         impact: 'Built continuous LLM evaluation pipelines and golden datasets to test agent reliability, mitigate hallucinations, and ensure secure, consistent model behavior across enterprise workloads.'
       },
       {
-        id: 'enterprise-w9-agent',
-        name: 'W9 Collection Agent',
+        id: 'enterprise-document-agent',
+        name: 'Document Collection Agent',
         tag: 'Production Agents',
         technologies: ['Grounding', 'Golden Datasets', 'Evals', 'Adoption Tracking'],
-        impact: 'Doubled adoption of an AI agent that collects and checks W9s, from 17% to 35% in one quarter. Grounded extraction in real vendor data and built evals that raised accuracy from 92% to 98%, high enough to verify vendor TINs with the IRS automatically, for 30K+ vendors a month.',
+        impact: 'Doubled adoption of an AI agent that collects and checks vendor documents, from 17% to 35% in one quarter. Built the golden dataset, scorers and grounding that raised accuracy from 92% to 98%, high enough to verify vendor details automatically, for 30K+ vendors a month.',
         highlight: true,
         metric: '17% → 35% adoption',
-        caseStudySlug: 'w9-agent'
+        caseStudySlug: 'document-agent'
       },
       {
         id: 'figma-mcp-genai',

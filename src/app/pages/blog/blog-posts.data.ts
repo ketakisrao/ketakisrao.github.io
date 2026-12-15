@@ -11,6 +11,16 @@ export interface BlogPostMeta {
 
 export const JOURNAL_POSTS_DATA: BlogPostMeta[] = [
   {
+    slug: 'document-agent-evals-and-accuracy',
+    title: 'How we raised a document extraction agent from 92% to 98% accuracy',
+    category: 'AI Evals & Metrics',
+    date: 'December 15, 2026',
+    readTime: '7 min read',
+    summary: 'The method behind a production document extraction agent: a synthetic golden dataset, deterministic and LLM-as-a-judge scorers, grounding against OCR, guardrails and production monitoring.',
+    excerpt: 'The method behind a production document extraction agent: a synthetic golden dataset, code and LLM-as-a-judge scorers, grounding against OCR, guardrails and monitoring.',
+    tags: ['AI Evals', 'Golden Datasets', 'Grounding', 'Guardrails', 'Observability']
+  },
+  {
     slug: 'let-your-work-speak',
     title: 'Making your day-to-day work visible to AI',
     category: 'Careers & AI',

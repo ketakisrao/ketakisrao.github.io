@@ -80,7 +80,9 @@
       </div>
     }
   } @else {
-    @if (selectedPost.slug === 'let-your-work-speak') {
+    @if (selectedPost.slug === 'document-agent-evals-and-accuracy') {
+      <app-document-evals-blog (back)="deselectPost()"></app-document-evals-blog>
+    } @else if (selectedPost.slug === 'let-your-work-speak') {
       <app-work-speak-blog (back)="deselectPost()"></app-work-speak-blog>
     } @else if (selectedPost.slug === 'ai-accelerating-path-to-staff-engineer') {
       <app-staff-mindset-blog (back)="deselectPost()"></app-staff-mindset-blog>

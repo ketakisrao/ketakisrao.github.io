@@ -7,6 +7,7 @@ import { EvalsBlogComponent } from './evals-blog.component';
 import { SecurityBlogComponent } from './security-blog.component';
 import { StaffMindsetBlogComponent } from './staff-mindset-blog.component';
 import { WorkSpeakBlogComponent } from './work-speak-blog.component';
+import { DocumentEvalsBlogComponent } from './document-evals-blog.component';
 import { JOURNAL_POSTS_DATA, BlogPostMeta } from './blog-posts.data';
 import { CASE_STUDIES_DATA } from '../work/case-studies.data';
 
@@ -19,6 +20,7 @@ import { CASE_STUDIES_DATA } from '../work/case-studies.data';
     SecurityBlogComponent,
     StaffMindsetBlogComponent,
     WorkSpeakBlogComponent,
+    DocumentEvalsBlogComponent,
     FormsModule,
     RouterLink
   ],
