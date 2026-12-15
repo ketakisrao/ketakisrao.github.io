@@ -1,6 +1,6 @@
 # Ketaki Rao
 
-> Staff Software Engineer working across AI agents, distributed systems, data and UX. Dual Master's degrees from Carnegie Mellon in Human-Computer Interaction and Data Science. Current focus: production-ready AI evaluations that make generative AI dependable for real users.
+> Staff product engineer in applied AI. Staff Software Engineer working across AI agents, distributed systems, data and UX. Dual Master's degrees from Carnegie Mellon in Human-Computer Interaction and Data Science. Current focus: production-ready AI evaluations that make generative AI dependable for real users.
 
 ## What I do
 - Design and ship production AI agents with grounding, guardrails and continuous evaluation pipelines.
@@ -9,20 +9,27 @@
 - Measure impact after launch: adoption, latency and user outcomes, not just shipped features.
 
 ## Selected impact
+- Took an AI agent for W9 collection from 17% to 35% adoption in one quarter (later about 60%), and raised its accuracy from 92% to 98% (the old model was at 70%). It handles about 90K W9s for about 30K users, covering 30K+ vendors a month.
+- Grew network vendor adoption by 14% by unifying many add-vendor flows into one, so the main system's automations apply everywhere. Added a vector-based search model in a Java microservice that raised in-network search return rates from 42% to 60%.
+- Cut global polling overhead by 82% (52M to 9M weekly calls) by moving to event-driven, real-time WebSockets, and got other squads to adopt it through live demos.
+- Linked Figma components to the design system through Figma Connect and MCP; usage grew from about 50 to 400+ engineers.
 - Launched centralized grounding for an organization's first autonomous AI agents, adopted by 4 product teams.
-- Scaled an enterprise W9 AI agent to 98% accuracy, processing data for 30K+ vendors a month.
-- Cut global polling overhead by 82% (52M to 9M weekly calls) by moving to event-driven, real-time WebSockets.
 - At Bill (2022-2024): a GraphQL request interceptor that removed 99.4% of API permission errors, and web performance work that cut page load times by 48%.
 
 ## Skills
 AI and agentic systems (multi-agent workflows, RAG, vector search, MCP, LLM evals, agent security), scalable architecture (PostgreSQL, DynamoDB, OpenSearch, WebSockets, Datadog), TypeScript, Python, Node.js, GraphQL, React, SQL, GCP and AWS.
 
+## Case studies
+- [W9 collection agent: adoption and accuracy](https://ketakisrao.github.io/work/w9-agent)
+- [Unified add-vendor workflow](https://ketakisrao.github.io/work/unified-add-vendor)
+- [Polling to WebSockets migration](https://ketakisrao.github.io/work/polling-to-websockets)
+
 ## Writing
-- [Let your work speak: making your day-to-day work visible to AI](https://ketakisrao.github.io/journal/let-your-work-speak)
-- [Becoming a Staff Engineer in the Age of AI: 5 Unlearnings](https://ketakisrao.github.io/journal/ai-accelerating-path-to-staff-engineer)
-- [How to make AI agents production-ready: a grounding playbook](https://ketakisrao.github.io/journal/making-ai-agents-production-ready)
-- [Evals are not an afterthought](https://ketakisrao.github.io/journal/evals-not-an-afterthought)
-- [Securing the prompt: a beginner's guide to LLM and agent security](https://ketakisrao.github.io/journal/securing-the-prompt-beginner-guide)
+- [Making your day-to-day work visible to AI](https://ketakisrao.github.io/journal/let-your-work-speak)
+- [Moving to staff engineering: five things to unlearn](https://ketakisrao.github.io/journal/ai-accelerating-path-to-staff-engineer)
+- [Grounding AI agents for production](https://ketakisrao.github.io/journal/making-ai-agents-production-ready)
+- [Testing LLM agents in production with evals](https://ketakisrao.github.io/journal/evals-not-an-afterthought)
+- [LLM and agent security basics](https://ketakisrao.github.io/journal/securing-the-prompt-beginner-guide)
 
 ## Links
 - Website: https://ketakisrao.github.io/
