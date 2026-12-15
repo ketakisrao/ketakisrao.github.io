@@ -1,0 +1,89 @@
+<main class="blog-main">
+  @if (study(); as study) {
+  <div class="blog-detail-container animate-slide-up">
+    <a routerLink="/" fragment="capabilities-section" class="btn btn-secondary neumorphic-outset btn-back">
+      <span class="material-symbols-outlined">arrow_back</span>
+      <span>Back to Selected Work</span>
+    </a>
+
+    <article class="blog-post-content">
+      <header class="post-detail-header">
+        <div class="post-detail-meta font-label-sm">
+          <span class="category-badge">Case study</span>
+          <span class="divider">/</span>
+          <span>{{ study.category }}</span>
+        </div>
+        <h1 class="font-display post-detail-title">{{ study.title }}</h1>
+        <p class="case-summary font-body-lg text-muted">{{ study.summary }}</p>
+
+        <dl class="case-metrics" aria-label="Key results">
+          @for (metric of study.metrics; track metric.label) {
+          <div class="case-metric neumorphic-inset">
+            <dt class="case-metric-label font-label">{{ metric.label }}</dt>
+            <dd class="case-metric-value font-display">{{ metric.value }}</dd>
+          </div>
+          }
+        </dl>
+      </header>
+
+      <section class="post-body font-body-md">
+        <h2>Problem</h2>
+        @for (paragraph of study.problem; track $index) {
+        <p>{{ paragraph }}</p>
+        }
+
+        <h2>Options considered</h2>
+        <ul class="case-options">
+          @for (option of study.options; track option.name) {
+          <li><strong>{{ option.name }}.</strong> {{ option.verdict }}</li>
+          }
+        </ul>
+
+        <h2>What I chose and what I did not build</h2>
+        @for (paragraph of study.chose; track $index) {
+        <p>{{ paragraph }}</p>
+        }
+        <p><strong>What I did not build:</strong></p>
+        <ul>
+          @for (item of study.notBuilt; track $index) {
+          <li>{{ item }}</li>
+          }
+        </ul>
+
+        <h2>Outcome</h2>
+        <ul>
+          @for (item of study.outcome; track $index) {
+          <li>{{ item }}</li>
+          }
+        </ul>
+
+        <h2>What I would do differently</h2>
+        <ul>
+          @for (item of study.differently; track $index) {
+          <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+
+      <div class="post-tags">
+        @for (tag of study.tags; track tag) {
+        <span class="chip font-label-sm">{{ tag }}</span>
+        }
+      </div>
+
+      <footer class="post-detail-footer">
+        <div class="share-info">
+          <span class="font-label-sm text-muted">More case studies</span>
+          @for (other of otherStudies(); track other.slug) {
+          <a class="case-next-link" [routerLink]="['/work', other.slug]">{{ other.title }}</a>
+          }
+        </div>
+        <a routerLink="/" fragment="capabilities-section" class="btn btn-secondary neumorphic-outset btn-back-footer">
+          <span class="material-symbols-outlined">arrow_back</span>
+          <span>Back to Selected Work</span>
+        </a>
+      </footer>
+    </article>
+  </div>
+  }
+</main>

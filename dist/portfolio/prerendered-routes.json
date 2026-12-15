@@ -1,11 +1,14 @@
 {
   "routes": {
     "/": {},
-    "/hobbies/origami": {},
     "/journal": {},
     "/journal/ai-accelerating-path-to-staff-engineer": {},
     "/journal/evals-not-an-afterthought": {},
+    "/journal/let-your-work-speak": {},
     "/journal/making-ai-agents-production-ready": {},
-    "/journal/securing-the-prompt-beginner-guide": {}
+    "/journal/securing-the-prompt-beginner-guide": {},
+    "/work/polling-to-websockets": {},
+    "/work/unified-add-vendor": {},
+    "/work/w9-agent": {}
   }
 }

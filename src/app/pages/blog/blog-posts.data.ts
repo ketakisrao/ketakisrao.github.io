@@ -11,8 +11,18 @@ export interface BlogPostMeta {
 
 export const JOURNAL_POSTS_DATA: BlogPostMeta[] = [
   {
+    slug: 'let-your-work-speak',
+    title: 'Making your day-to-day work visible to AI',
+    category: 'Careers & AI',
+    date: 'December 14, 2026',
+    readTime: '6 min read',
+    summary: 'Interviews test a moment, not a career. How to make your real work readable by hiring managers and the AI assistants they ask, with an open skill for any portfolio.',
+    excerpt: 'Interviews test a moment, not a career. How to make your real work readable by hiring managers and the AI assistants they ask.',
+    tags: ['AI Discoverability', 'Careers', 'Developer Experience', 'Open Source']
+  },
+  {
     slug: 'ai-accelerating-path-to-staff-engineer',
-    title: 'Becoming a Staff Engineer in the Age of AI: 5 Unlearnings',
+    title: 'Moving to staff engineering: five things to unlearn',
     category: 'Staff Engineering & AI',
     date: 'September 24, 2026',
     readTime: '5 min read',
@@ -22,7 +32,7 @@ export const JOURNAL_POSTS_DATA: BlogPostMeta[] = [
   },
   {
     slug: 'making-ai-agents-production-ready',
-    title: 'How to make AI agents production-ready: a grounding playbook',
+    title: 'Grounding AI agents for production',
     category: 'AI Engineering & DX',
     date: 'July 8, 2026',
     readTime: '6 min read',
@@ -32,7 +42,7 @@ export const JOURNAL_POSTS_DATA: BlogPostMeta[] = [
   },
   {
     slug: 'evals-not-an-afterthought',
-    title: 'Evals are not an afterthought: how to test LLM agents that actually work in production',
+    title: 'Testing LLM agents in production with evals',
     category: 'AI Evals & Metrics',
     date: 'July 8, 2026',
     readTime: '5 min read',
@@ -42,7 +52,7 @@ export const JOURNAL_POSTS_DATA: BlogPostMeta[] = [
   },
   {
     slug: 'securing-the-prompt-beginner-guide',
-    title: 'Securing the prompt: a beginner\'s guide to LLM and agent security',
+    title: 'LLM and agent security basics',
     category: 'Developer Education',
     date: 'July 8, 2026',
     readTime: '4 min read',

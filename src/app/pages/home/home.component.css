@@ -132,6 +132,20 @@
   color: var(--sys-outline);
 }
 
+.hero-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sys-primary);
+}
+
+.hero-proof .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -788,4 +802,23 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+/* Case study link inside a highlighted module */
+.module-case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--sys-primary);
+  text-decoration: none;
+}
+
+.module-case-link:hover {
+  color: var(--sys-secondary);
+}
+
+.module-case-link span {
+  font-size: 1rem;
 }

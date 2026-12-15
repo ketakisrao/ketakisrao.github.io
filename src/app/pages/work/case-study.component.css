@@ -1,0 +1,61 @@
+.case-summary {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.case-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 0 0;
+}
+
+@media (min-width: 576px) {
+  .case-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.case-metric {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: var(--border-sage);
+}
+
+.case-metric-value {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--sys-primary);
+  line-height: 1.1;
+}
+
+.case-metric-label {
+  font-size: 0.75rem;
+  color: var(--sys-outline);
+  line-height: 1.4;
+}
+
+.case-options li {
+  line-height: 1.7;
+}
+
+.case-next-link {
+  color: var(--sys-primary);
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.case-next-link:hover,
+.case-next-link:focus-visible {
+  color: var(--sys-secondary);
+  text-decoration: underline;
+}
+
+.share-info {
+  gap: var(--space-xs);
+}

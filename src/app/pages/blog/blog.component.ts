@@ -6,7 +6,9 @@ import { GroundingBlogComponent } from './grounding-blog.component';
 import { EvalsBlogComponent } from './evals-blog.component';
 import { SecurityBlogComponent } from './security-blog.component';
 import { StaffMindsetBlogComponent } from './staff-mindset-blog.component';
+import { WorkSpeakBlogComponent } from './work-speak-blog.component';
 import { JOURNAL_POSTS_DATA, BlogPostMeta } from './blog-posts.data';
+import { CASE_STUDIES_DATA } from '../work/case-studies.data';
 
 @Component({
   selector: 'app-blog',
@@ -16,6 +18,7 @@ import { JOURNAL_POSTS_DATA, BlogPostMeta } from './blog-posts.data';
     EvalsBlogComponent,
     SecurityBlogComponent,
     StaffMindsetBlogComponent,
+    WorkSpeakBlogComponent,
     FormsModule,
     RouterLink
   ],
@@ -32,6 +35,7 @@ export class BlogComponent implements OnInit {
   sortOrder: 'desc' | 'asc' = 'desc';
 
   readonly posts: BlogPostMeta[] = JOURNAL_POSTS_DATA;
+  readonly caseStudies = CASE_STUDIES_DATA;
 
   get filteredAndSortedPosts() {
     let result = this.posts.filter(post =>

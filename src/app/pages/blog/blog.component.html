@@ -3,10 +3,24 @@
     <header class="blog-header animate-fade-in">
       <h1 class="font-display">The Journal</h1>
       <p class="font-body-lg text-muted">
-        Reflections on developer experience (DX), telemetry insights, and building technical guides that developers trust.
+        Case studies from work I shipped, and writing on AI agents, evals and staff engineering.
       </p>
     </header>
 
+    <section class="case-studies-strip animate-fade-in" aria-labelledby="case-studies-title">
+      <h2 id="case-studies-title" class="font-label-sm case-studies-label">Case studies</h2>
+      <div class="blog-grid">
+        @for (study of caseStudies; track study.slug) {
+          <a class="card neumorphic-outset blog-card case-study-card" [routerLink]="['/work', study.slug]">
+            <span class="post-meta font-label-sm">{{ study.category }}</span>
+            <span class="font-headline-md post-title">{{ study.title }}</span>
+            <span class="case-study-metric font-label">{{ study.headlineMetric }}</span>
+          </a>
+        }
+      </div>
+    </section>
+
+    <h2 class="font-label-sm case-studies-label">Writing</h2>
     <div class="blog-controls-container animate-fade-in">
       <div class="search-box neumorphic-inset">
         <span class="material-symbols-outlined search-icon">search</span>
@@ -68,7 +82,9 @@
       </div>
     }
   } @else {
-    @if (selectedPost.slug === 'ai-accelerating-path-to-staff-engineer') {
+    @if (selectedPost.slug === 'let-your-work-speak') {
+      <app-work-speak-blog (back)="deselectPost()"></app-work-speak-blog>
+    } @else if (selectedPost.slug === 'ai-accelerating-path-to-staff-engineer') {
       <app-staff-mindset-blog (back)="deselectPost()"></app-staff-mindset-blog>
     } @else if (selectedPost.slug === 'making-ai-agents-production-ready') {
       <app-grounding-blog (back)="deselectPost()"></app-grounding-blog>

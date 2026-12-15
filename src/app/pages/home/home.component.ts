@@ -3,6 +3,14 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SKILL_PILLARS_DATA, SkillPillar, SkillDetail } from './skills-quadrants.data';
 
+interface OperatingPrinciple {
+  number: string;
+  icon: string;
+  accent: 'primary' | 'secondary' | 'tertiary';
+  title: string;
+  body: string;
+}
+
 interface AmbientParticle {
   x: number;
   y: number;
@@ -41,6 +49,37 @@ export class HomeComponent implements OnDestroy {
     const y = this.mouseY() * -25;
     return `translate(${x}px, ${y}px)`;
   });
+
+  readonly principles: OperatingPrinciple[] = [
+    {
+      number: '01',
+      icon: 'person_search',
+      accent: 'primary',
+      title: 'Start with the user problem',
+      body: 'I write down the user need and the success metric before I write code.'
+    },
+    {
+      number: '02',
+      icon: 'insights',
+      accent: 'secondary',
+      title: 'Listen, then quantify',
+      body: 'Telemetry shows what happened. User conversations show why. I use both before deciding.'
+    },
+    {
+      number: '03',
+      icon: 'rocket_launch',
+      accent: 'tertiary',
+      title: 'Ship it into the product',
+      body: 'A demo is not done. I get the work into real user flows, with PM, UX and engineering aligned on the goal.'
+    },
+    {
+      number: '04',
+      icon: 'monitoring',
+      accent: 'primary',
+      title: 'Own it after launch',
+      body: 'I track adoption for six months and keep evals and guardrails running until we hit the target.'
+    }
+  ];
 
   // --- Segmented Matrix Studio State (Option 2) ---
   pillars = signal<SkillPillar[]>(SKILL_PILLARS_DATA);

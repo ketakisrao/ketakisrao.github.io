@@ -1,0 +1,211 @@
+<!-- Blog Post Detail View -->
+<div class="blog-detail-container animate-slide-up">
+  <button class="btn btn-secondary neumorphic-outset btn-back" (click)="back.emit()">
+    <span class="material-symbols-outlined">arrow_back</span>
+    <span>Back to Journal</span>
+  </button>
+
+  <article class="blog-post-content">
+    <header class="post-detail-header">
+      <div class="post-detail-meta font-label-sm">
+        <span class="category-badge">{{ post.category }}</span>
+        <span class="divider">/</span>
+        <span>{{ post.date }}</span>
+        <span class="divider">•</span>
+        <span>{{ post.readTime }}</span>
+      </div>
+      <h1 class="font-display post-detail-title">
+        {{ post.title }}
+      </h1>
+
+      <div class="author-badge neumorphic-inset">
+        <div class="avatar">
+          <span class="material-symbols-outlined">psychology</span>
+        </div>
+        <div class="author-info">
+          <span class="author-name">Ketaki Rao</span>
+          <span class="author-role">Staff Software Engineer • HCI & Data Science</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="post-body font-body-md">
+      <figure class="post-figure neumorphic-outset">
+        <img src="/assets/blog/let-your-work-speak.svg"
+          alt="A single one-hour interview card under a spotlight, next to a long trail of work cards that flows into a readable page, which an AI assistant reads to answer who the person is."
+          class="post-img" />
+        <figcaption class="font-label-sm">One hour in an interview, or years of work anyone can read</figcaption>
+      </figure>
+
+      <h2>Interviews test a moment, not a career</h2>
+
+      <p class="lead-text">
+        The best signal of what an engineer can do is the work they have already done: the systems they built, the
+        decisions they made, the outcomes they improved over years. That signal exists for almost everyone. It's just
+        hard to see, because interviews tend to focus on one coding or system design question, in one hour, in front of
+        a stranger.
+      </p>
+
+      <p>
+        The same is true for designers, product managers and most people who do knowledge work. The real signal is in
+        the day-to-day: the problems you picked, the trade-offs you made, the outcomes you measured. That signal is hard
+        for a hiring manager to find before the interview even starts.
+      </p>
+
+      <p>I wanted to change that for myself, and make it easy for anyone else to do the same.</p>
+
+      <hr class="post-divider" />
+
+      <h2>The idea: make your day-to-day work readable</h2>
+
+      <p>
+        Hiring managers now ask AI assistants about people. Questions like "Who is this engineer?", "What has she
+        built?" or "Is he a good fit for this team?" go to Claude, Gemini or ChatGPT before anyone opens a resume.
+      </p>
+
+      <p>
+        Those assistants can only answer from what they can find and read. If your work lives in a slide deck, a
+        private wiki or a website that loads only with JavaScript, it might as well not exist.
+      </p>
+
+      <p>
+        So the goal is simple: put your real work where people and AI assistants can read it, in your own words. Then
+        the right hiring manager can reach out with the right opportunity, based on what you have done, not on how you
+        did in one interview.
+      </p>
+
+      <p><strong>Three things matter most:</strong></p>
+
+      <ul>
+        <li><strong>Be readable:</strong> Your pages should have their text in plain HTML, not only rendered in the
+          browser.</li>
+        <li><strong>Be clear:</strong> State who you are, what you are good at and the evidence, in sentences that make
+          sense on their own when quoted.</li>
+        <li><strong>Be consistent:</strong> Use the same name, headline and links on your site, LinkedIn and GitHub, so
+          assistants know they describe one person.</li>
+      </ul>
+
+      <hr class="post-divider" />
+
+      <h2>Step 1: Open up the profiles you already have</h2>
+
+      <p>Before touching my website, I made the profiles I already had visible to the outside world.</p>
+
+      <ul>
+        <li><strong>Make LinkedIn public:</strong> By default, much of a LinkedIn profile is hidden from search engines
+          and AI crawlers. I turned it on under <em>Settings &amp; Privacy &gt; Visibility &gt; Edit your public
+          profile</em>, then switched on <em>Your profile's public visibility</em>.</li>
+        <li><strong>Add a GitHub profile README:</strong> GitHub shows a README on your profile page if you create a
+          public repository with the same name as your username. Mine now opens my profile with a short summary of who
+          I am and what I work on.</li>
+        <li><strong>Use one name and one headline everywhere:</strong> My site, LinkedIn headline, GitHub bio and
+          profile README now describe me the same way, and all of them link to my website.</li>
+      </ul>
+
+      <p>
+        These changes take minutes. They don't show up in AI answers right away, though. New pages can take weeks to
+        reach the sources assistants use.
+      </p>
+
+      <hr class="post-divider" />
+
+      <h2>Step 2: Make my website readable by machines</h2>
+
+      <p>
+        My portfolio is a single-page app on a static host. It looked fine in a browser, but much of it was hard for
+        crawlers and AI agents to read. Before changing anything, I wrote down who the site is for and what it should
+        say about me, in a persona file. Every word below came from that file.
+      </p>
+
+      <p><strong>Here's what I changed:</strong></p>
+
+      <ul>
+        <li><strong>Prerender pages to static HTML:</strong> Many crawlers don't run JavaScript. Without this, they see
+          an empty page.</li>
+        <li><strong>Turn blog cards into real links:</strong> Cards opened on click only, so crawlers couldn't follow
+          them to my articles.</li>
+        <li><strong>Give every page its own title and description:</strong> Every article had the same title, so they
+          looked identical in search.</li>
+        <li><strong>Add robots.txt:</strong> Tells search engines and AI crawlers they are welcome, and where the
+          sitemap is.</li>
+        <li><strong>Add sitemap.xml:</strong> Lists every page I want found, including each article.</li>
+        <li><strong>Add llms.txt:</strong> A plain-text summary of who I am and my key work, written for AI agents.</li>
+        <li><strong>Add JSON-LD Person data:</strong> Tells search engines, in a structured way, who I am and which
+          profiles are mine.</li>
+        <li><strong>Fix placeholder profile links:</strong> My footer pointed to the LinkedIn and GitHub home pages, not
+          to my actual profiles.</li>
+        <li><strong>Change the homepage title from a tagline to my role:</strong> A clever tagline told readers nothing.
+          A plain job title does.</li>
+      </ul>
+
+      <p>
+        I also decided what not to publish. Some pages stay out of search on purpose. Being findable is about choosing
+        what to say, not saying everything.
+      </p>
+
+      <hr class="post-divider" />
+
+      <h2>Step 3: Make it repeatable for anyone</h2>
+
+      <p>
+        None of this is specific to me or to one framework. So I turned it into
+        <a href="https://github.com/ketakisrao/be-findable" target="_blank" rel="noopener noreferrer">be-findable</a>,
+        an open agent skill that works with any AI coding tool, for any portfolio, blog or personal site.
+      </p>
+
+      <p><strong>Give it your website and it works through four steps:</strong></p>
+
+      <ul>
+        <li><strong>Assess:</strong> It checks how findable you are today and gives you two lists: what is already in
+          place (for example, prerendered pages or a sitemap) and what is missing, with why each item matters.</li>
+        <li><strong>Understand you:</strong> It reads your existing portfolio to draft a picture of your work. It only
+          asks what it can't find: your goals, who you want to reach, what to keep private and the questions people
+          will ask an AI about you.</li>
+        <li><strong>Optimize:</strong> It shows you a plan with the exact wording, and only after you approve does it add
+          what's missing: a short "who is" paragraph, a "Good fit for" section with evidence, llms.txt, structured data,
+          a sitemap and the rest.</li>
+        <li><strong>Hand off:</strong> It tells you what it covered and the steps only you can take, like making your
+          LinkedIn profile public or adding a GitHub profile README.</li>
+      </ul>
+
+      <p>
+        It never invents facts, numbers or claims about you. Everything it publishes comes from you or your own work.
+      </p>
+
+      <p>It also ships with a small verifier, one Python file with no dependencies, that you can run on any site:</p>
+
+      <div class="code-block-wrapper neumorphic-inset">
+        <pre><code>python3 verify_seo.py https://your-site.example</code></pre>
+      </div>
+
+      <hr class="post-divider" />
+
+      <h2>What this can and can't do</h2>
+
+      <p>
+        This won't fix hiring on its own. AI assistants answer from their own indexes and training data, each one is
+        different, and new content takes weeks to show up. Nobody can control what an assistant concludes about fit.
+      </p>
+
+      <p>
+        What it does do is make sure that when someone asks about you, there is something accurate, specific and in
+        your own words for them to find. Your work becomes the first thing a hiring manager sees, not the last.
+      </p>
+
+      <p>If you try be-findable on your own site, I'd love to hear what it found.</p>
+    </section>
+
+    <!-- Post Footer -->
+    <footer class="post-detail-footer">
+      <div class="post-tags-detail">
+        @for (tag of post.tags; track tag) {
+          <span class="chip font-label-sm">{{ tag }}</span>
+        }
+      </div>
+      <button class="btn btn-secondary neumorphic-outset" (click)="back.emit()">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span>Back to Journal</span>
+      </button>
+    </footer>
+  </article>
+</div>

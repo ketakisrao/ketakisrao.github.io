@@ -5,6 +5,10 @@ export interface SkillDetail {
   technologies: string[];
   impact: string;
   highlight?: boolean;
+  /** Short headline number shown as a pill, e.g. "17% → 35% adoption". */
+  metric?: string;
+  /** Slug of the case study page under /work. */
+  caseStudySlug?: string;
 }
 
 export interface SkillPillar {
@@ -31,22 +35,25 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         name: 'Continuous LLM Evaluations',
         tag: 'Reliability & Benchmarks',
         technologies: ['Evaluation Pipelines', 'Golden Datasets', 'Model Guardrails', 'LLM Grounding'],
-        impact: 'Built continuous LLM evaluation pipelines and golden datasets to test agent reliability, mitigate hallucinations, and ensure secure, consistent model behavior across enterprise workloads.',
-        highlight: true
+        impact: 'Built continuous LLM evaluation pipelines and golden datasets to test agent reliability, mitigate hallucinations, and ensure secure, consistent model behavior across enterprise workloads.'
       },
       {
         id: 'enterprise-w9-agent',
-        name: 'Enterprise W9 Agent',
+        name: 'W9 Collection Agent',
         tag: 'Production Agents',
-        technologies: ['Agent harness + scaling', 'Context + Prompt Engineering'],
-        impact: 'Orchestrated and scaled an enterprise-grade W9 AI agent, achieving 98% accuracy and automating high-fidelity data processing for 30K+ monthly vendors.'
+        technologies: ['Grounding', 'Golden Datasets', 'Evals', 'Adoption Tracking'],
+        impact: 'Doubled adoption of an AI agent that collects and checks W9s, from 17% to 35% in one quarter. Grounded extraction in real vendor data and raised accuracy from 92% to 98% for 30K+ vendors a month.',
+        highlight: true,
+        metric: '17% → 35% adoption',
+        caseStudySlug: 'w9-agent'
       },
       {
         id: 'figma-mcp-genai',
         name: 'Figma Connect & MCP GenAI',
         tag: 'Agent Tooling',
         technologies: ['Figma Connect', 'Model Context Protocol (MCP)', 'Live Demos'],
-        impact: 'Integrated design systems into Copilot(GenAI) via Figma Connect and MCP to support production ready UI code generation, leading to an increased developer velocity. Championed its usage across the company.'
+        impact: 'Linked Figma components to our design system through Figma Connect and MCP, so GenAI tools generate production-ready UI code. Ran live demos and docs that grew usage from about 50 to 400+ engineers.',
+        metric: '50 → 400+ engineers'
       },
       {
         id: 'agent-security',
@@ -78,7 +85,8 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         name: 'Stakeholder Alignment',
         tag: 'Vision & Alignment',
         technologies: ['Cross-Squad Consensus', 'Live Tech Demos', 'Architecture Advocacy'],
-        impact: 'Advocated for modern event-driven cloud standards across engineering squads by demonstrating real-time WebSocket capabilities, aligning cross-department stakeholders to eliminate architectural debate and slash global polling overhead by 82% (from 52M to 9M weekly calls).'
+        impact: 'Advocated for modern event-driven cloud standards across engineering squads by demonstrating real-time WebSocket capabilities, aligning cross-department stakeholders to eliminate architectural debate and slash global polling overhead by 82% (from 52M to 9M weekly calls).',
+        caseStudySlug: 'polling-to-websockets'
       },
       {
         id: 'platform-mindset',
@@ -113,11 +121,14 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         impact: 'Optimized web performance, using client side caching and prefetching strategies that cut page load times by 48%. Reduced CLS across the vertical.'
       },
       {
-        id: 'vector-search',
-        name: 'Vector Search for Vendor onboarding',
-        tag: 'Core Infrastructure',
-        technologies: ['Postgresql', 'Vector Search'],
-        impact: 'Scaled in-network vendor growth by 14% by deploying vector search for intelligent vendor matching and unifying the disparate vendor addition experiences.'
+        id: 'unified-add-vendor',
+        name: 'Unified Add-Vendor Workflow',
+        tag: 'Product Workflow',
+        technologies: ['Workflow Unification', 'Vector Search', 'PostgreSQL', 'Java Microservices'],
+        impact: 'Unified scattered add-vendor flows into one, so the main system\'s automations apply everywhere, and added vector search for vendor matching. In-network search returns rose from 42% to 60%, and network vendor adoption grew 14%.',
+        highlight: true,
+        metric: '+14% network adoption',
+        caseStudySlug: 'unified-add-vendor'
       },
       {
         id: 'telemetry-athena',
@@ -141,8 +152,10 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         name: 'Event-Driven Cloud, Pub-sub & WebSockets',
         tag: 'Distributed Systems',
         technologies: ['Real-Time WebSockets', 'Event-Driven Architecture', 'Pub Sub'],
-        impact: 'Advocated for and engineered modern event-driven cloud standards, slashing global polling overhead by 82% (from 52M to 9M weekly calls) and demonstrating real-time WebSocket capabilities across engineering squads.',
-        highlight: true
+        impact: 'Replaced polling with event-driven WebSockets and showed the result to other squads so they could adopt it. Weekly calls dropped from 52M to 9M.',
+        highlight: true,
+        metric: '−82% weekly calls',
+        caseStudySlug: 'polling-to-websockets'
       },
       {
         id: 'graphql-interceptor',
@@ -156,8 +169,7 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         name: 'Micro-Frontends & Modular architecture',
         tag: 'Frontend Architecture',
         technologies: ['MFE', 'Shared NPM Libraries', 'Component Architecture'],
-        impact: 'Architected & deployed a modular Micro-Frontend framework and shared component library from scratch, hosting internal walkthroughs to accelerate multi-team feature development.',
-        highlight: true
+        impact: 'Architected & deployed a modular Micro-Frontend framework and shared component library from scratch, hosting internal walkthroughs to accelerate multi-team feature development.'
       },
       {
         id: 'observability-debugging',

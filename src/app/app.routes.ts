@@ -1,13 +1,14 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
-import { LabComponent } from './pages/lab/lab.component';
 import { BlogComponent } from './pages/blog/blog.component';
 import { HobbiesComponent } from './pages/hobbies/hobbies.component';
 import { OrigamiGalleryComponent } from './pages/origami/origami-gallery.component';
+import { CaseStudyComponent } from './pages/work/case-study.component';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent, title: 'Ketaki Rao | Staff Software Engineer' },
-  { path: 'lab', component: LabComponent, title: 'The Laboratory | Ketaki Rao' },
+  { path: '', component: HomeComponent, title: 'Ketaki Rao | Staff Product Engineer, Applied AI' },
+  // Lab is hidden until it has real content. The component stays in pages/lab.
+  { path: 'work/:slug', component: CaseStudyComponent },
   { path: 'journal', component: BlogComponent, title: 'The Journal | Ketaki Rao' },
   { path: 'journal/:slug', component: BlogComponent },
   { path: 'hobbies', component: HobbiesComponent, title: 'Tactile Explorations | Ketaki Rao' },

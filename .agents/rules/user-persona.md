@@ -14,6 +14,7 @@ This document is the single source of truth for Ketaki's background, personality
 - **Role**: Staff Software Engineer.
 - **Education**: Dual Master's degrees from Carnegie Mellon in Human-Computer Interaction (HCI) and Data Science.
 - **What I am exceptionally good at**:
+  - Understanding users and the business and bridging them together
   - Oral and written communication
   - Stakeholder alignment
   - AI and agentic engineering

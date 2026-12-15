@@ -625,3 +625,30 @@ figcaption {
   color: inherit;
   text-decoration: none;
 }
+
+/* Case studies strip at the top of the Journal */
+.case-studies-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.case-studies-label {
+  color: var(--sys-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 calc(-1 * var(--space-md)) 0;
+}
+
+.case-study-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.case-study-metric {
+  margin-top: auto;
+  color: var(--sys-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+}

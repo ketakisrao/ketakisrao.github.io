@@ -7,7 +7,7 @@
   <section class="hero-section" aria-labelledby="hero-title">
     <div class="hero-content animate-fade-in">
       <div class="badge font-label-sm">
-        Software Engineer • HCI & Data Science
+        Staff Product Engineer · Applied AI
       </div>
       <h1 id="hero-title" class="font-display hero-title">
         I build software that works for <span class="text-primary">people</span>.
@@ -18,9 +18,13 @@
         I connect distributed systems, data, and human psychology to turn ambiguous problems into clear direction.
         Less <em>"I built this"</em>, more <em>"this is why it mattered to our users and our business."</em>
       </p>
+      <p class="hero-proof font-label">
+        <span class="material-symbols-outlined" aria-hidden="true">trending_up</span>
+        Took an AI agent from 17% to 35% adoption in one quarter.
+      </p>
       <div class="hero-actions">
         <a routerLink="/journal" class="btn btn-primary neumorphic-outset">Read my thoughts</a>
-        <a href="#capabilities-section" class="btn btn-secondary neumorphic-outset">See it in action</a>
+        <a href="#capabilities-section" class="btn btn-secondary neumorphic-outset">See selected work</a>
       </div>
     </div>
 
@@ -34,83 +38,37 @@
     </div>
   </section>
 
-  <!-- Guiding Principles Section (Streamlined & Balanced) -->
+  <!-- Operating Principles: how I work as a product engineer -->
   <section class="ethics-section" aria-labelledby="philosophy-title">
     <div class="section-header">
       <h2 id="philosophy-title" class="section-title">Operating Principles</h2>
       <p class="font-body-lg text-muted max-width-desc">
-        How I make engineering decisions, align teams, and deliver durable software.
+        I work as a product engineer: the job is not done when the code ships, it is done when users get the outcome.
       </p>
     </div>
 
     <div class="ethics-grid">
-      <!-- Principle 1: Focus on Outcomes -->
+      @for (principle of principles; track principle.number) {
       <article class="principle-card">
         <div class="principle-top">
-          <div class="icon-circle bg-primary-soft">
-            <span class="material-symbols-outlined text-primary">target</span>
+          <div class="icon-circle" [ngClass]="'bg-' + principle.accent + '-soft'">
+            <span class="material-symbols-outlined" [ngClass]="'text-' + principle.accent">{{ principle.icon }}</span>
           </div>
-          <span class="principle-number">01</span>
+          <span class="principle-number">{{ principle.number }}</span>
         </div>
-        <h3 class="principle-title">Outcome Ownership</h3>
-        <p class="principle-core">
-          Define concrete success metrics before writing code, prioritizing adoption and latency reduction over feature
-          volume.
-        </p>
+        <h3 class="principle-title">{{ principle.title }}</h3>
+        <p class="principle-core">{{ principle.body }}</p>
       </article>
-
-      <!-- Principle 2: Listen, Then Quantify -->
-      <article class="principle-card">
-        <div class="principle-top">
-          <div class="icon-circle bg-secondary-soft">
-            <span class="material-symbols-outlined text-secondary">insights</span>
-          </div>
-          <span class="principle-number">02</span>
-        </div>
-        <h3 class="principle-title">Listen, Then Quantify</h3>
-        <p class="principle-core">
-          Pair telemetry data with user interviews to discover the real human "why" behind the quantitative "what".
-        </p>
-      </article>
-
-      <!-- Principle 3: Connect Across Silos -->
-      <article class="principle-card">
-        <div class="principle-top">
-          <div class="icon-circle bg-tertiary-soft">
-            <span class="material-symbols-outlined text-tertiary">hub</span>
-          </div>
-          <span class="principle-number">03</span>
-        </div>
-        <h3 class="principle-title">Systems Over Silos</h3>
-        <p class="principle-core">
-          Establish shared ground truth to unite competing teams and design resilient architectures that bend without
-          breaking.
-        </p>
-      </article>
-
-      <!-- Principle 4: Make It Production-Ready -->
-      <article class="principle-card">
-        <div class="principle-top">
-          <div class="icon-circle bg-primary-soft">
-            <span class="material-symbols-outlined text-primary">verified</span>
-          </div>
-          <span class="principle-number">04</span>
-        </div>
-        <h3 class="principle-title">Production Reliability</h3>
-        <p class="principle-core">
-          Move beyond isolated prototypes with continuous evaluations, benchmark datasets, and enterprise guardrails.
-        </p>
-      </article>
+      }
     </div>
   </section>
 
-  <!-- Capabilities & Impact Section (Segmented Matrix Studio Prototype - Option 2) -->
+  <!-- Selected Work & Impact: tabs by domain, case studies highlighted -->
   <section id="capabilities-section" class="capabilities-section" aria-labelledby="capabilities-title">
     <div class="section-header">
-      <h2 id="capabilities-title" class="font-display section-title">Capabilities & Impact</h2>
+      <h2 id="capabilities-title" class="font-display section-title">Selected Work & Impact</h2>
       <p class="font-body-lg text-muted max-width-desc">
-        Core engineering superpowers backed by verified production systems. Switch domains below to explore high-impact
-        work.
+        Work that shipped to real users, and what changed because of it. Highlighted cards have a full case study.
       </p>
     </div>
 
@@ -153,12 +111,21 @@
           <div class="module-header">
             <div class="module-meta-row">
               <span class="module-tag font-label">{{ skill.tag }}</span>
+              @if (skill.metric) {
+              <span class="module-metric-pill">{{ skill.metric }}</span>
+              }
             </div>
             <h4 class="module-title">{{ skill.name }}</h4>
           </div>
 
           <div class="module-body">
             <p class="module-impact font-body-sm">{{ skill.impact }}</p>
+            @if (skill.caseStudySlug) {
+            <a class="module-case-link font-label" [routerLink]="['/work', skill.caseStudySlug]">
+              Read the case study
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+            }
           </div>
 
           <div class="module-footer">
