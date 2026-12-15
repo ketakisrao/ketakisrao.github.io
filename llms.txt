@@ -18,6 +18,7 @@
 AI and agentic systems (multi-agent workflows, RAG, vector search, MCP, LLM evals, agent security), scalable architecture (PostgreSQL, DynamoDB, OpenSearch, WebSockets, Datadog), TypeScript, Python, Node.js, GraphQL, React, SQL, GCP and AWS.
 
 ## Writing
+- [Let your work speak: making your day-to-day work visible to AI](https://ketakisrao.github.io/journal/let-your-work-speak)
 - [Becoming a Staff Engineer in the Age of AI: 5 Unlearnings](https://ketakisrao.github.io/journal/ai-accelerating-path-to-staff-engineer)
 - [How to make AI agents production-ready: a grounding playbook](https://ketakisrao.github.io/journal/making-ai-agents-production-ready)
 - [Evals are not an afterthought](https://ketakisrao.github.io/journal/evals-not-an-afterthought)
