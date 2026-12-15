@@ -37,6 +37,15 @@ export class BlogComponent implements OnInit {
   readonly posts: BlogPostMeta[] = JOURNAL_POSTS_DATA;
   readonly caseStudies = CASE_STUDIES_DATA;
 
+  get filteredCaseStudies() {
+    const query = this.searchText.trim().toLowerCase();
+    return this.caseStudies.filter(study => study.title.toLowerCase().includes(query));
+  }
+
+  openCaseStudy(slug: string): void {
+    this.router.navigate(['/work', slug]);
+  }
+
   get filteredAndSortedPosts() {
     let result = this.posts.filter(post =>
       post.title.toLowerCase().includes(this.searchText.trim().toLowerCase())

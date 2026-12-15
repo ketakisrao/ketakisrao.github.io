@@ -42,7 +42,7 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         name: 'W9 Collection Agent',
         tag: 'Production Agents',
         technologies: ['Grounding', 'Golden Datasets', 'Evals', 'Adoption Tracking'],
-        impact: 'Doubled adoption of an AI agent that collects and checks W9s, from 17% to 35% in one quarter. Grounded extraction in real vendor data and raised accuracy from 92% to 98% for 30K+ vendors a month.',
+        impact: 'Doubled adoption of an AI agent that collects and checks W9s, from 17% to 35% in one quarter. Grounded extraction in real vendor data and built evals that raised accuracy from 92% to 98%, high enough to verify vendor TINs with the IRS automatically, for 30K+ vendors a month.',
         highlight: true,
         metric: '17% → 35% adoption',
         caseStudySlug: 'w9-agent'
@@ -124,8 +124,8 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         id: 'unified-add-vendor',
         name: 'Unified Add-Vendor Workflow',
         tag: 'Product Workflow',
-        technologies: ['Workflow Unification', 'Vector Search', 'PostgreSQL', 'Java Microservices'],
-        impact: 'Unified scattered add-vendor flows into one, so the main system\'s automations apply everywhere, and added vector search for vendor matching. In-network search returns rose from 42% to 60%, and network vendor adoption grew 14%.',
+        technologies: ['Micro-Frontends', 'Module Federation', 'Vector Search', 'Java Microservices'],
+        impact: 'Replaced several add-vendor flows with one micro-frontend that every page loads from a remote, so features ship once and network matching runs everywhere. Added document-based vector search for vendor matching. Delivery velocity doubled, network vendor adoption grew 14%, and in-network search returns rose from 42% to 60%.',
         highlight: true,
         metric: '+14% network adoption',
         caseStudySlug: 'unified-add-vendor'
@@ -152,7 +152,7 @@ export const SKILL_PILLARS_DATA: SkillPillar[] = [
         name: 'Event-Driven Cloud, Pub-sub & WebSockets',
         tag: 'Distributed Systems',
         technologies: ['Real-Time WebSockets', 'Event-Driven Architecture', 'Pub Sub'],
-        impact: 'Replaced polling with event-driven WebSockets and showed the result to other squads so they could adopt it. Weekly calls dropped from 52M to 9M.',
+        impact: 'Brought the team to a push model over WebSockets on AWS AppSync, with notification-only events so permissions stay in our APIs. Weekly calls dropped from 52M to 9M, and push became the standard for new features.',
         highlight: true,
         metric: '−82% weekly calls',
         caseStudySlug: 'polling-to-websockets'

@@ -6,7 +6,7 @@ import { OrigamiGalleryComponent } from './pages/origami/origami-gallery.compone
 import { CaseStudyComponent } from './pages/work/case-study.component';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent, title: 'Ketaki Rao | Staff Product Engineer, Applied AI' },
+  { path: '', component: HomeComponent, title: 'Ketaki Rao | Staff Software Engineer, Applied AI' },
   // Lab is hidden until it has real content. The component stays in pages/lab.
   { path: 'work/:slug', component: CaseStudyComponent },
   { path: 'journal', component: BlogComponent, title: 'The Journal | Ketaki Rao' },

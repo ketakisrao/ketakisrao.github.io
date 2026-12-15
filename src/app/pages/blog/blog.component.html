@@ -7,29 +7,15 @@
       </p>
     </header>
 
-    <section class="case-studies-strip animate-fade-in" aria-labelledby="case-studies-title">
-      <h2 id="case-studies-title" class="font-label-sm case-studies-label">Case studies</h2>
-      <div class="blog-grid">
-        @for (study of caseStudies; track study.slug) {
-          <a class="card neumorphic-outset blog-card case-study-card" [routerLink]="['/work', study.slug]">
-            <span class="post-meta font-label-sm">{{ study.category }}</span>
-            <span class="font-headline-md post-title">{{ study.title }}</span>
-            <span class="case-study-metric font-label">{{ study.headlineMetric }}</span>
-          </a>
-        }
-      </div>
-    </section>
-
-    <h2 class="font-label-sm case-studies-label">Writing</h2>
     <div class="blog-controls-container animate-fade-in">
       <div class="search-box neumorphic-inset">
         <span class="material-symbols-outlined search-icon">search</span>
         <input 
           type="text" 
-          placeholder="Filter articles..." 
+          placeholder="Filter case studies and articles..." 
           [(ngModel)]="searchText"
           class="search-input"
-          aria-label="Filter blog posts by title"
+          aria-label="Filter case studies and articles by title"
         />
         @if (searchText) {
           <button class="btn-clear" (click)="searchText = ''" aria-label="Clear search">
@@ -50,8 +36,20 @@
       </div>
     </div>
 
-    @if (filteredAndSortedPosts.length > 0) {
-      <section class="blog-grid animate-fade-in" aria-label="Blog posts list">
+    @if (filteredCaseStudies.length + filteredAndSortedPosts.length > 0) {
+      <section class="blog-grid animate-fade-in" aria-label="Case studies and articles">
+        <!-- Case studies are pinned first and marked so they stand apart from articles -->
+        @for (study of filteredCaseStudies; track study.slug) {
+          <article class="card neumorphic-outset blog-card is-case-study" (click)="openCaseStudy(study.slug)" tabindex="0" (keydown.enter)="openCaseStudy(study.slug)">
+            <div class="post-meta font-label-sm">
+              <span class="case-study-badge">Case study</span>
+              <span>{{ study.category }}</span>
+            </div>
+            <h2 class="font-headline-md post-title"><a class="post-link" [routerLink]="['/work', study.slug]">{{ study.title }}</a></h2>
+            <p class="font-body-md text-muted post-excerpt">{{ study.summary }}</p>
+            <span class="case-study-metric font-label">{{ study.headlineMetric }}</span>
+          </article>
+        }
         @for (post of filteredAndSortedPosts; track post.title) {
           <article class="card neumorphic-outset blog-card" (click)="selectPost(post)" tabindex="0" (keydown.enter)="selectPost(post)">
             <div class="post-meta font-label-sm">
