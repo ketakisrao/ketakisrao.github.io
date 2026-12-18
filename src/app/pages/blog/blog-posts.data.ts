@@ -26,8 +26,8 @@ export const JOURNAL_POSTS_DATA: BlogPostMeta[] = [
     category: 'Careers & AI',
     date: 'December 14, 2026',
     readTime: '7 min read',
-    summary: 'Interviews test a moment, not a career. How to make your real work readable by hiring managers and the AI assistants they ask, with an open skill for any portfolio.',
-    excerpt: 'Interviews test a moment, not a career. How to make your real work readable by hiring managers and the AI assistants they ask.',
+    summary: 'Most of your best work is invisible from the outside. How to make it readable by people and the AI assistants they ask, so the right opportunities can find you, with an open skill for any portfolio.',
+    excerpt: 'Most of your best work is invisible from the outside. How to make it readable by people and the AI assistants they ask.',
     tags: ['AI Discoverability', 'Careers', 'Developer Experience', 'Open Source']
   },
   {
