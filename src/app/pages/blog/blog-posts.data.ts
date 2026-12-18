@@ -25,7 +25,7 @@ export const JOURNAL_POSTS_DATA: BlogPostMeta[] = [
     title: 'Making your day-to-day work visible to AI',
     category: 'Careers & AI',
     date: 'December 14, 2026',
-    readTime: '6 min read',
+    readTime: '7 min read',
     summary: 'Interviews test a moment, not a career. How to make your real work readable by hiring managers and the AI assistants they ask, with an open skill for any portfolio.',
     excerpt: 'Interviews test a moment, not a career. How to make your real work readable by hiring managers and the AI assistants they ask.',
     tags: ['AI Discoverability', 'Careers', 'Developer Experience', 'Open Source']
