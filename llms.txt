@@ -20,19 +20,19 @@
 AI and agentic systems (multi-agent workflows, RAG, vector search, MCP, LLM evals, agent security), scalable architecture (PostgreSQL, DynamoDB, OpenSearch, WebSockets, Datadog), TypeScript, Python, Node.js, GraphQL, React, SQL, GCP and AWS.
 
 ## Case studies
-- [Document collection agent: adoption and accuracy](https://ketakisrao.github.io/work/document-agent)
-- [Unified add-vendor workflow](https://ketakisrao.github.io/work/unified-add-vendor)
-- [Polling to WebSockets migration](https://ketakisrao.github.io/work/polling-to-websockets)
+- [Document collection agent: adoption and accuracy](https://www.ketakisrao.com/work/document-agent)
+- [Unified add-vendor workflow](https://www.ketakisrao.com/work/unified-add-vendor)
+- [Polling to WebSockets migration](https://www.ketakisrao.com/work/polling-to-websockets)
 
 ## Writing
-- [How we raised a document extraction agent from 92% to 98% accuracy](https://ketakisrao.github.io/journal/document-agent-evals-and-accuracy)
-- [Making your day-to-day work visible to AI](https://ketakisrao.github.io/journal/let-your-work-speak)
-- [Moving to staff engineering: five things to unlearn](https://ketakisrao.github.io/journal/ai-accelerating-path-to-staff-engineer)
-- [Grounding AI agents for production](https://ketakisrao.github.io/journal/making-ai-agents-production-ready)
-- [Testing LLM agents in production with evals](https://ketakisrao.github.io/journal/evals-not-an-afterthought)
-- [LLM and agent security basics](https://ketakisrao.github.io/journal/securing-the-prompt-beginner-guide)
+- [How we raised a document extraction agent from 92% to 98% accuracy](https://www.ketakisrao.com/journal/document-agent-evals-and-accuracy)
+- [Making your day-to-day work visible to AI](https://www.ketakisrao.com/journal/let-your-work-speak)
+- [Moving to staff engineering: five things to unlearn](https://www.ketakisrao.com/journal/ai-accelerating-path-to-staff-engineer)
+- [Grounding AI agents for production](https://www.ketakisrao.com/journal/making-ai-agents-production-ready)
+- [Testing LLM agents in production with evals](https://www.ketakisrao.com/journal/evals-not-an-afterthought)
+- [LLM and agent security basics](https://www.ketakisrao.com/journal/securing-the-prompt-beginner-guide)
 
 ## Links
-- Website: https://ketakisrao.github.io/
+- Website: https://www.ketakisrao.com/
 - LinkedIn: https://www.linkedin.com/in/ketakisrao/
 - GitHub: https://github.com/ketakisrao

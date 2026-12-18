@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ketakisrao.github.io/sitemap.xml
+Sitemap: https://www.ketakisrao.com/sitemap.xml
