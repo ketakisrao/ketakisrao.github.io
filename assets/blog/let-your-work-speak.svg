@@ -24,7 +24,7 @@
   <circle cx="160" cy="408" r="12" fill="none" stroke="#e5c07b" stroke-width="3"/>
   <path d="M160 400v8l6 4" stroke="#e5c07b" stroke-width="3" fill="none" stroke-linecap="round"/>
   <rect x="122" y="430" width="76" height="8" rx="4" fill="#e5c07b" opacity="0.6"/>
-  <text x="160" y="505" fill="#c4d7c5" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle" opacity="0.8">1 hour</text>
+  <text x="160" y="505" fill="#c4d7c5" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle" opacity="0.8">1 headline</text>
 
   <!-- Years of work -->
   <path d="M290 420 C 420 420, 470 300, 620 300 S 800 300, 830 300" stroke="url(#flow)" stroke-width="6" fill="none" stroke-linecap="round"/>
