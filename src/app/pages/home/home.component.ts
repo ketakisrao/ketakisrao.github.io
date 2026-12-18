@@ -62,7 +62,7 @@ export class HomeComponent implements OnDestroy {
       number: '02',
       icon: 'insights',
       accent: 'secondary',
-      title: 'Make the right thing easy',
+      title: 'Make it easy to do the right thing',
       body: 'I set the patterns other engineers build on, from shared micro-frontends and a central grounding service to event-driven pub/sub, and record them in RFCs and docs so the right way is the default.'
     },
     {
