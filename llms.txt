@@ -1,16 +1,16 @@
 # Ketaki Rao
 
-> Staff Software Engineer in applied AI, working across AI agents, distributed systems, data and UX. Dual Master's degrees from Carnegie Mellon in Human-Computer Interaction and Data Science. Current focus: production-ready AI evaluations that make generative AI dependable for real users.
+> Staff Software Engineer in applied AI. I connect business strategy, technology and customer experience, and turn them into systems other teams can build on. Dual Master's degrees from Carnegie Mellon in Human-Computer Interaction and Data Science. Current focus: production-ready AI evaluations that make generative AI dependable for real users.
 
 ## What I do
 - Design and ship production AI agents with grounding, guardrails and continuous evaluation pipelines.
 - Turn vague product needs into clear technical direction, and align PM, UX and engineering around shared, data-backed goals.
-- Build reusable platforms so many teams can do the right thing easily.
+- Think in systems, not single flows: when several teams hit the same problem, build one platform they can all onboard onto.
 - Measure impact after launch: adoption, latency and user outcomes, not just shipped features.
 
 ## Selected impact
 - Took an AI agent that collects vendor documents from 17% to 35% adoption in one quarter, and raised its accuracy from 92% to 98% through grounding and continuous evals, accurate enough to verify vendor details automatically. It covers 30K+ vendors a month.
-- Grew network vendor adoption by 14% by replacing several separate add-vendor flows with one shared micro-frontend, loaded at runtime from a remote with a standard data contract, so every flow gets the same features and network matching, and delivery velocity doubled. Added document-based vector search in a Java microservice that raised in-network search return rates from 42% to 60%.
+- Grew network vendor adoption by 14% by replacing several separate add-vendor flows with one shared micro-frontend, loaded at runtime from a remote with a standard data contract, so every flow gets the same features and network matching, and delivery velocity doubled for the 8 teams that build on it. Added document-based vector search in a Java microservice that raised in-network search return rates from 42% to 60%.
 - Cut global polling overhead by 82% (52M to 9M weekly calls) by bringing teams from polling to push over WebSockets on AWS AppSync. Events only notify the client (for example, a document upload finished), and the client fetches data through permission-checked APIs, so the real-time layer stays permission-agnostic. Push became the standard for new features.
 - Linked Figma components to the design system through Figma Connect and MCP; usage grew from about 50 to 400+ engineers.
 - Launched centralized grounding for an organization's first autonomous AI agents, adopted by 4 product teams.
