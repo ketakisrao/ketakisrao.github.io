@@ -55,29 +55,29 @@ export class HomeComponent implements OnDestroy {
       number: '01',
       icon: 'person_search',
       accent: 'primary',
-      title: 'Start with the user problem',
-      body: 'I write down the user need and the success metric before I write code.'
+      title: 'Start with the customer and the business',
+      body: 'I define the customer need, the business outcome and the success metric before choosing an architecture.'
     },
     {
       number: '02',
       icon: 'insights',
       accent: 'secondary',
-      title: 'Listen, then quantify',
-      body: 'Telemetry shows what happened. User conversations show why. I use both before deciding.'
+      title: 'Make the right thing easy',
+      body: 'I set the patterns other engineers build on, from shared micro-frontends and a central grounding service to event-driven pub/sub, and record them in RFCs and docs so the right way is the default.'
     },
     {
       number: '03',
       icon: 'rocket_launch',
       accent: 'tertiary',
-      title: 'Ship it into the product',
-      body: 'A demo is not done. I get the work into real user flows, with PM, UX and engineering aligned on the goal.'
+      title: 'Instrument from day one',
+      body: 'Telemetry, evals and golden datasets go in before launch, so data decides what ships, what to cut and where to invest next.'
     },
     {
       number: '04',
       icon: 'monitoring',
       accent: 'primary',
-      title: 'Own it after launch',
-      body: 'I track adoption for six months and keep evals and guardrails running until we hit the target.'
+      title: 'Design for adoption',
+      body: 'A platform only matters if teams use it. Clear data contracts, demos and hands-on onboarding make it easy to adopt, and I track adoption after launch.'
     }
   ];
 

@@ -33,7 +33,7 @@ export const CASE_STUDIES_DATA: CaseStudy[] = [
     title: 'Document collection agent: adoption and accuracy',
     category: 'Applied AI · Adoption',
     summary:
-      'Raising adoption of an AI agent that collects and checks vendor documents from 17% to 35% in one quarter, and its extraction accuracy from 92% to 98%, high enough to verify vendor details automatically.',
+      'Raising adoption of an AI agent that collects and checks vendor documents from 17% to 35% in one quarter, and its extraction accuracy from 92% to 98%, high enough to verify vendor details automatically. The grounding behind it became a shared service that 4 more agent teams build on.',
     headlineMetric: '17% → 35% adoption in one quarter',
     metrics: [
       { value: '17% → 35%', label: 'Adoption in one quarter' },
@@ -87,12 +87,12 @@ export const CASE_STUDIES_DATA: CaseStudy[] = [
     title: 'Unified add-vendor workflow',
     category: 'Product Workflow · Platform',
     summary:
-      'Unifying several separate add-vendor flows into one shared micro-frontend, and adding document-based vector search to find vendors already on the payment network. Delivery velocity doubled, network vendor adoption grew 14%, and in-network search returns rose from 42% to 60%.',
+      'Unifying several separate add-vendor flows into one shared micro-frontend that 8 teams build on, and adding document-based vector search to find vendors already on the payment network. Delivery velocity doubled, network vendor adoption grew 14%, and in-network search returns rose from 42% to 60%.',
     headlineMetric: '+14% network vendor adoption',
     metrics: [
       { value: '+14%', label: 'Network vendor adoption' },
       { value: '42% → 60%', label: 'In-network search return rate' },
-      { value: '2×', label: 'Delivery velocity for add-vendor features' }
+      { value: '2×', label: 'Delivery velocity for 8 teams' }
     ],
     problem: [
       'Adding a vendor had grown into many separate flows across several pages. Any new add-vendor feature, from any team, had to be built again in each one, and the flows drifted apart.',
@@ -119,7 +119,7 @@ export const CASE_STUDIES_DATA: CaseStudy[] = [
       'Custom integration code for each host page. The data contract replaced it.'
     ],
     outcome: [
-      'Delivery velocity for add-vendor features doubled.',
+      'Delivery velocity for add-vendor features doubled for the 8 teams that build on the shared flow.',
       'Network vendor adoption grew 14%, because every flow now matches vendors to the network.',
       'In-network search returns rose from 42% to 60%.'
     ],
